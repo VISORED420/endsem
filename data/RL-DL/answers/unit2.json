@@ -1,0 +1,122 @@
+{
+  "unit": 2,
+  "answers": [
+    {
+      "id": "ans-policy-methods",
+      "title": "Policy-based methods, policy optimization and REINFORCE",
+      "priority": 2,
+      "papers": ["End Term Dec 2024 (Q4, 12.5)", "End Term Dec 2025–Jan 2026 (Q1c, 5)", "Mid Term Oct 2026 (Q1d, 2.5; Q3a, 5)"],
+      "versions": [
+        {
+          "marks": 12.5,
+          "label": "End Term Dec 2024 — Q4",
+          "question": "State and explain the various policy based methods used in RL.",
+          "body": "#### Policy-based vs value-based\nValue-based methods (Q-learning, DQN) learn Q(s,a) and act greedily. **Policy-based methods** parameterise the policy **πθ(a|s)** and update θ by gradient ascent on the expected return **J(θ)**. Advantages: stochastic policies, continuous action spaces, direct optimisation of what we want; drawback: higher variance and local optima.\n\n#### Policy gradient theorem\nUsing the log-derivative (score) trick:\n```\n∇θ J(θ) = E_πθ[ ∇θ log πθ(a|s) · Q^π(s,a) ]\n```\nOnly ∇θ log πθ is needed — the environment's derivative is never required.\n\n#### REINFORCE (vanilla policy gradient)\nMonte Carlo estimate: replace Q^π(s,a) by the actual return Gₜ.\n```\nθ ← θ + α ∇θ log πθ(aₜ|sₜ) · Gₜ\n```\nRun a complete episode, compute returns-to-go, update; subtract a baseline b(s) (e.g. a learned value) to cut variance without adding bias. REINFORCE is unbiased but noisy and on-policy.\n\n#### Actor-critic\nReplace the Monte Carlo return with a learned **critic** V_w(s) or Q_w(s,a). Advantage **A(s,a) = Q(s,a) − V(s)**, or TD error **δ = r + γV(s′) − V(s)**. Actor updates: θ ← θ + α_θ δ ∇θ log πθ(a|s); critic updates by δ². Variants: **A2C** (synchronous) and **A3C** (asynchronous parallel workers, shared parameters).\n\n#### Advanced methods\n- **TRPO:** maximises a surrogate objective subject to a KL trust-region constraint E[KL(π_old‖πθ)] ≤ δ.\n- **PPO:** clipped surrogate min(rₜ·Āₜ, clip(rₜ,1−ε,1+ε)·Āₜ) — simple, stable, widely used.\n- **DDPG:** off-policy, deterministic actor μ_θ(s) with a Q-critic, replay buffer and soft target networks; for continuous actions.\n\n#### Example and conclusion\nCart-pole or robotic reaching: softmax/Gaussian policy, REINFORCE first, then PPO/A2C for stability. Choose policy-based when actions are continuous or a stochastic policy is needed; value-based when the action space is small and sample efficiency matters.",
+          "keywords": "πθ, J(θ), policy gradient theorem, REINFORCE, baseline, actor-critic, advantage, A2C/A3C, TRPO/PPO/DDPG"
+        },
+        {
+          "marks": 5,
+          "label": "Mid Term Oct 2026 — Q3(a)",
+          "question": "Explain the REINFORCE algorithm and its role in policy optimization.",
+          "body": "**REINFORCE** is the Monte Carlo policy-gradient algorithm. It optimises a parameterised policy πθ directly:\n\n1. Run a full episode following πθ, recording (sₜ, aₜ, rₜ₊₁).\n2. Compute returns-to-go Gₜ = Σₖ γᵏ⁻¹ rₜ₊ₖ for every step.\n3. Update **θ ← θ + α Σₜ ∇θ log πθ(aₜ|sₜ) · Gₜ**.\n4. Repeat.\n\n**Why it works:** ∇θ log πθ is the score function — increasing θ in that direction raises the probability of the action taken. Multiplying by Gₜ makes actions that led to high return more likely and actions that led to low return less likely. By the policy-gradient theorem this is an unbiased estimate of ∇θJ(θ).\n\n**Role in policy optimization:** it is the simplest direct policy-search method — no value function and no model, works for discrete and continuous actions, learns stochastic policies. A baseline b(s) is normally subtracted (Gₜ − b(s)) to reduce variance. Limitations: high variance, needs complete episodes, on-policy (data cannot be reused once θ changes).",
+          "keywords": "Monte Carlo, score function, ∇θ log π, return-to-go, baseline, unbiased, high variance"
+        },
+        {
+          "marks": 5,
+          "label": "End Term Dec 2025–Jan 2026 — Q1(c)",
+          "question": "What is policy optimization in reinforcement learning? How is it different from value-based methods?",
+          "body": "**Policy optimization** means searching directly over policies πθ to maximise expected return J(θ), usually by gradient ascent on the policy parameters (policy gradient, REINFORCE, actor-critic, PPO). It changes the action probabilities; it does not first compute exact state values.\n\n**Difference from value-based methods:**\n- Value-based methods (Q-learning, DQN) learn V(s)/Q(s,a), then act ε-greedily — the policy is implicit (derived from values). Policy optimization learns the policy explicitly and can be stochastic or deterministic.\n- Policy optimization handles **continuous action spaces** and high-dimensional actions naturally (Gaussian policy); value-based needs discretisation or maximisation over actions.\n- Policy optimisation optimises the true objective J(θ) directly and has better convergence guarantees for stochastic policies; value-based is usually more sample-efficient on discrete tasks.\n- Value-based methods can suffer from max-bias overestimation; policy methods have higher gradient variance (reduced by a critic/baseline).\n\nActor-critic methods combine both: an actor optimises the policy and a critic estimates values.",
+          "keywords": "J(θ), gradient ascent on policy, explicit vs implicit policy, continuous actions, variance vs sample efficiency"
+        },
+        {
+          "marks": 2.5,
+          "label": "Mid Term Oct 2026 — Q1(d)",
+          "question": "What are policy-based methods in Reinforcement Learning? How are they different from value-based methods?",
+          "body": "**Policy-based methods** learn the policy πθ(a|s) directly, updating θ by gradient ascent on expected return; no explicit value table is required (a critic may help).\n\n**Value-based methods** first learn V(s) or Q(s,a) (Q-learning, DQN) and then choose actions greedily (argmax Q); the policy is implicit.\n\n**Differences:** policy-based can learn stochastic policies and handle continuous actions; value-based is more sample-efficient on small discrete action sets but must derive the policy from values and struggles with continuous actions. Examples: REINFORCE/PPO (policy) vs Q-learning/DQN (value).",
+          "keywords": "explicit policy, implicit greedy policy, continuous actions, stochastic policy, examples"
+        }
+      ]
+    },
+    {
+      "id": "ans-actor-critic",
+      "title": "Actor-Critic methods — A2C vs A3C",
+      "priority": null,
+      "papers": ["End Term Dec 2025–Jan 2026 (Q4, 12.5)"],
+      "versions": [
+        {
+          "marks": 12.5,
+          "label": "End Term Dec 2025–Jan 2026 — Q4",
+          "question": "Explain the concept of Actor-Critic methods in reinforcement learning. Differentiate between A2C (Advantage Actor-Critic) and A3C (Asynchronous Advantage Actor-Critic).",
+          "body": "#### Concept\nActor-critic is a hybrid of policy-gradient and value-based RL. It has two components:\n- **Actor:** parameterised policy **πθ(a|s)** that selects actions.\n- **Critic:** value function **V_w(s)** (or Q_w) that evaluates the actor's actions.\n\nThe critic replaces the high-variance Monte Carlo return of REINFORCE with a bootstrapped estimate, so the actor can be updated online after each step. It is a bias–variance trade-off: here the **advantage** is\n```\nA(s,a) = Q(s,a) − V(s)   ≈  δ = r + γ V_w(s′) − V_w(s)   (TD error)\n```\n**Updates:**\n```\nActor:   θ ← θ + α_θ δ ∇θ log πθ(a|s)            (+ entropy bonus)\nCritic:  w ← w + α_w δ ∇_w V_w(s)                 (loss δ²)\n```\nThe critic only learns values — it is not a model of the environment.\n\n#### A2C — Advantage Actor-Critic\n- **Synchronous:** N parallel (vectorised) environments each run n steps under the same policy.\n- Compute n-step returns / GAE advantages, average the gradients **once**, and update the single shared network.\n- Simpler, deterministic, GPU-friendly; usually as good as A3C.\n\n#### A3C — Asynchronous Advantage Actor-Critic\n- **Multiple worker actors-learners**, each with a local copy of the global network, run their own environment copy in parallel.\n- Each worker computes gradients from its own rollout and **asynchronously adds them** to the shared global parameters (lock-free, Hogwild-style updates).\n- No experience replay buffer; workers may be slightly out of date (stale gradients), which acts as a mild regulariser.\n- More tolerant of slow communication, but hyperparameter-sensitive (learning rate, number of workers) and needs a larger setup.\n\n#### Key differences\n- **Execution:** A2C is synchronous; A3C is asynchronous.\n- **Gradient application:** A2C averages gradients over all environments and does one update; A3C lets each worker add its gradients independently to the shared parameters.\n- **Network:** A2C uses one shared network; A3C keeps a global network plus per-worker copies.\n- **Hardware:** A2C is GPU-friendly with vectorised environments; A3C uses many CPU workers.\n**Example:** Atari with CNN actor-critic (Mnih et al., 2016); advantage normalisation is important.",
+          "keywords": "actor, critic, advantage, TD error, A2C synchronous, A3C asynchronous workers, Hogwild, on-policy, no replay"
+        }
+      ]
+    },
+    {
+      "id": "ans-model-based",
+      "title": "Model-based RL vs model-free RL",
+      "priority": 3,
+      "papers": ["End Term Dec 2024 (Q5, 12.5)", "End Term Dec 2025–Jan 2026 (Q1d, 5)", "Mid Term Oct 2026 (Q4a, 5)"],
+      "versions": [
+        {
+          "marks": 12.5,
+          "label": "End Term Dec 2024 — Q5",
+          "question": "Explain with an example the working of model-based RL approach.",
+          "body": "#### Definition\n**Model-free RL** learns values or policies directly from experience (Q-learning, REINFORCE, PPO). **Model-based RL** additionally learns (or is given) a **model** of the environment — the transition distribution p̂(s′|s,a) and reward r̂(s,a) — and uses it to plan or to generate simulated experience.\n\n#### Why a model\nIf the agent knows how the world behaves, it can:\n- **plan:** compute values with dynamic programming / tree search (e.g. MCTS) without taking real steps,\n- **imagine:** roll out simulated trajectories to train the policy (cheaper than real interactions),\n- answer counterfactuals: 'what if I moved left?'.\n\n#### Working (Dyna-Q example)\n1. Take a real action a in state s; observe r, s′.\n2. **Direct RL update:** Q(s,a) ← Q(s,a) + α[r + γ max_a′ Q(s′,a′) − Q(s,a)].\n3. **Model update:** record p̂(s′|s,a), r̂(s,a) from the observed transition.\n4. **Planning:** repeat n times — sample a previously visited state–action, predict s′, r from the model, and apply the same Q-backup to it.\n5. Repeat until convergence.\n\n```\nreal step → direct Q-learning update\n         → model update (s,a → s′,r)\n         → n simulated backups from the learned model\n```\n\n#### Comparison\n- **Learns:** model-free learns values/policy directly; model-based learns a dynamics model (+ value/policy).\n- **Sample cost:** high for model-free; lower for model-based with a good model.\n- **Extra risk:** model bias compounds in model-based RL.\n- **Examples:** Q-learning, DQN, PPO (model-free) vs Dyna-Q, MCTS, AlphaZero, world models (model-based).\n\n**Real example:** AlphaZero learns the game rules exactly (a known model) and plans with Monte-Carlo tree search guided by a neural network; it needs far fewer games than pure model-free approaches.",
+          "keywords": "learned dynamics model, planning, Dyna-Q, MCTS, AlphaZero, sample efficiency, model bias"
+        },
+        {
+          "marks": 5,
+          "label": "Mid Term Oct 2026 — Q4(a) / End Term Dec 2025–Jan 2026 — Q1(d)",
+          "question": "What is Model-Based Reinforcement Learning? Explain its basic approach and how it differs from Model-Free RL.",
+          "body": "**Model-based RL** learns (or is given) a model of the environment — the transition probabilities p̂(s′|s,a) and reward function r̂(s,a) — and uses it to plan or to generate simulated experience. **Model-free RL** learns values or a policy directly from real interaction, with no model.\n\n**Basic approach:**\n1. Act in the environment, observe (s, a, r, s′).\n2. Update the value/policy directly (optional).\n3. Update the model p̂, r̂ from the transition.\n4. Use the model to plan: run simulated rollouts, dynamic programming backups or tree search to improve the policy/value before acting again.\n\n**Differences:**\n- Model-free needs more real samples but makes no model assumptions (Q-learning, DQN, REINFORCE, PPO).\n- Model-based is more **sample-efficient** (data are reused through the model) and supports planning; but model errors can cause biased policies, and learning a good model may be hard.\n- Example: Dyna-Q mixes real Q-learning updates with n model-based backups; AlphaZero plans with MCTS using the game's known rules.",
+          "keywords": "learned model, planning/simulation, sample efficiency, model bias, Dyna-Q"
+        }
+      ]
+    },
+    {
+      "id": "ans-meta-marl",
+      "title": "Meta-learning, MARL",
+      "priority": 4,
+      "papers": ["End Term Dec 2024 (Q1e, 5)", "End Term Dec 2025–Jan 2026 (Q5, 12.5)", "Mid Term Oct 2026 (Q1c, 2.5)"],
+      "versions": [
+        {
+          "marks": 12.5,
+          "label": "End Term Dec 2025–Jan 2026 — Q5",
+          "question": "Define meta-learning. How is it applied in reinforcement learning? What is Multi-Agent Reinforcement Learning (MARL)? Provide examples of its applications.",
+          "body": "#### Meta-learning\n**Meta-learning ('learning to learn')** trains a learner over a distribution of tasks so it can adapt quickly to a new, unseen task from the same distribution using few samples or gradient steps. Formally it optimises a meta-objective over tasks τ ∼ P(T), e.g. MAML:\n```\nmin_θ Σ_τ L_τ( θ − α ∇θ L_τ(θ) )\n```\nThe learned θ is not a solution to one task but a good starting point / adaptation procedure.\n\n#### Meta-learning in RL (meta-RL)\n- **MAML for RL:** meta-learn policy initialisation so a few policy-gradient steps solve a new task (new goal, dynamics, terrain).\n- **RL² / recurrent meta-learner:** an RNN takes the history of states, actions and rewards and learns the update rule inside its hidden state.\n- **Context-based meta-RL** (PEARL, meta-bandits): infer a latent task variable from a few transitions.\n- **Applications:** legged robots adapting to new terrain or a damaged leg; fast adaptation to new reward functions; hyperparameter/policy transfer across tasks.\n- **Why useful:** standard RL is sample-hungry and brittle to distribution shift; meta-RL learns prior knowledge that makes future learning fast.\n\n#### Multi-Agent RL (MARL)\n**Definition:** several agents learn in a shared environment; each agent's transition and reward depends on the joint actions. Settings: cooperative, competitive (zero-sum), mixed.\n\nChallenges: **non-stationarity** (others also learn → each agent's environment shifts), **credit assignment** (who gets the reward), **partial observability**, coordination/communication, scalability.\n\nMethods:\n- Independent Q-learning (simplest, ignores non-stationarity).\n- **CTDE** (centralised training, decentralised execution): MADDPG uses a centralised critic, local actors.\n- **QMIX** / VDN: value factorisation with monotonic mixing.\n- Self-play and population-based training for competitive games.\n\nApplications: AlphaStar (StarCraft II), OpenAI Five (Dota 2), AlphaGo Zero self-play, cooperative robot teams, traffic-signal control, air-traffic management, multiplayer games.",
+          "keywords": "learning to learn, task distribution, MAML, RL², fast adaptation, non-stationarity, CTDE, MADDPG, QMIX, AlphaStar"
+        },
+        {
+          "marks": 5,
+          "label": "End Term Dec 2024 — Q1(e)",
+          "question": "Differentiate between meta-learning and model-agent based learning used in RL.",
+          "body": "**Meta-learning (learning to learn):** the agent is trained across many related tasks so it can adapt quickly to a new task with few samples — e.g. MAML learns an initialisation from which a few gradient steps solve a new task; RL² learns the update rule in a recurrent network. It answers *how to learn faster*.\n\n**Model-based learning** (the paper prints 'model-agent based'; read as model-based RL): the agent learns or is given a model of the environment's dynamics p(s′|s,a) and rewards, and uses it to plan or simulate experience — e.g. Dyna-Q, MCTS/AlphaZero. It answers *what the world will do next*.\n\n**Differences:**\n- Meta-learning operates **across tasks**; model-based RL operates **within one task** using a model of its dynamics.\n- Meta-learning targets **fast adaptation / sample-efficient learning**; model-based RL targets **sample efficiency and planning** through imagined transitions.\n- A model-based agent uses a learned predictor of state/reward; a meta-learner uses task experience to set a prior over policies/updates.\n- They are orthogonal and can combine (meta-learning a model-based agent's world model).\n\n*Note: the paper's wording is printed as 'model-agent based learning'; model-based is the standard term.*",
+          "keywords": "across tasks vs within task, fast adaptation, environment dynamics model, MAML, Dyna-Q"
+        },
+        {
+          "marks": 2.5,
+          "label": "Mid Term Oct 2026 — Q1(c)",
+          "question": "What is Meta-Learning? How can it be useful in Reinforcement Learning?",
+          "body": "**Meta-learning** ('learning to learn') trains a model over a distribution of tasks so it can solve a new task quickly with little new data — for example learning a good initialisation (MAML) or an update rule.\n\n**Usefulness in RL:**\n- RL is sample-hungry and brittle when the task changes (new goal, dynamics or terrain).\n- A meta-RL agent trained on many related tasks learns prior knowledge and can adapt its policy to a new task in a few episodes or gradient steps — e.g. a robot adapting to a new terrain.\n- It also supports faster hyperparameter/policy transfer, reducing the need to retrain from scratch.",
+          "keywords": "learning to learn, task distribution, fast adaptation, few samples, new terrain/goal"
+        }
+      ]
+    },
+    {
+      "id": "ans-realworld",
+      "title": "Real-world applications of RL and their challenges",
+      "priority": null,
+      "papers": ["Mid Term Oct 2026 (Q4b, 5)"],
+      "versions": [
+        {
+          "marks": 5,
+          "label": "Mid Term Oct 2026 — Q4(b)",
+          "question": "Discuss the application of Reinforcement Learning to real-world problems. Explain any two applications along with their challenges.",
+          "body": "**Application 1 — Data-centre cooling (energy):** an RL agent controls cooling fans/chillers to reduce energy. DeepMind's controller reported roughly a 40% reduction in cooling energy on Google data centres. **Challenges:** safety — wrong actions can overheat servers; non-stationary demand; the cost of bad actions in production; reward design must trade energy against thermal comfort; offline evaluation is hard, so the agent is first trained in a simulator.\n\n**Application 2 — Robotics:** policies for walking, grasping and manipulation, e.g. legged locomotion learned in simulation (Isaac Gym) and transferred to real robots. **Challenges:** the **sim-to-real gap** (model mismatch), sample cost and safety on hardware, partial observability from noisy sensors, and reward design (shaping) to avoid unsafe or unnatural behaviour.\n\nOther examples: recommendation systems/ads (bandits), autonomous driving, traffic signal control, resource allocation in networks, healthcare treatment policies (off-policy evaluation is critical), AlphaGo/AlphaZero for games.\n\n**Common challenges:** sample inefficiency vs real-world cost; safety and constraint satisfaction; distribution shift/non-stationarity; partial observability; reward misspecification (reward hacking); interpretability and verification; rare-event evaluation. This is why real deployments use simulators, offline RL and constrained/safe RL.",
+          "keywords": "data-centre cooling, robotics sim-to-real, sample efficiency, safety, reward design, partial observability, offline RL"
+        }
+      ]
+    }
+  ]
+}

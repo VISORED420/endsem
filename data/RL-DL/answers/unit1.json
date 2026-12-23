@@ -1,0 +1,177 @@
+{
+  "unit": 1,
+  "answers": [
+    {
+      "id": "ans-rl-basics",
+      "title": "RL: definition, terms, features, elements and framework",
+      "priority": 1,
+      "papers": ["End Term Dec 2024 (Q2, 12.5; Q1a, 5)", "End Term Dec 2025–Jan 2026 (Q1a, Q1b, 5 each)", "Mid Term Oct 2026 (Q1a, 2.5)"],
+      "versions": [
+        {
+          "marks": 12.5,
+          "label": "End Term Dec 2024 — Q2",
+          "question": "Discuss the features and elements of Reinforcement Learning.",
+          "body": "#### Definition\nReinforcement Learning (RL) is learning, through interaction with an environment, a policy that maximises the expected cumulative reward. The learner is not told which action is correct; it discovers it by trying actions and observing a reward and the next state.\n\n#### Features\n- **No supervisor, only a reward signal** — there are no labelled correct answers.\n- **Evaluative feedback, not instructive** — the reward says how good an action was, not which action was right.\n- **Delayed feedback** — a reward can arrive many steps after the action.\n- **The agent's actions change the data it sees next** — samples are not independent.\n- **Learning from its own experience**, with a trade-off between exploration and exploitation.\n\n#### Elements\n- **Policy π:** maps a state to an action (deterministic or stochastic). It is the agent's behaviour.\n- **Reward signal R:** defines the immediate goal — good and bad events.\n- **Value function v:** expected long-term (discounted) return from a state; it is the element that guides long-range decisions.\n- **Model of the environment (optional):** predicts the next state and reward; used for planning in model-based RL.\n- Supporting terms: agent, environment, state S, action A, discount γ, return G, horizon.\n\n#### Diagram\n```\n          ┌──────────── agent ────────────┐\n sₜ ─────►  policy π, value function     ─────► aₜ\n rₜ ─────►                                ─────►\n          └───────────────────────────────┘\n                 ▲                    │\n                 │     environment    ▼\n                 └──── returns rₜ₊₁, sₜ₊₁\n```\n#### Example\nGrid world: reaching the goal gives +1 and each step gives −1. The **policy** says which way to move from each cell; the **reward** is the immediate ±1; the **value** of a cell is the discounted total reward expected from it (higher closer to the goal). The agent improves the policy by increasing the value it obtains.",
+          "keywords": "policy, reward signal, value function, model, evaluative feedback, delayed reward, exploration–exploitation, agent–environment loop"
+        },
+        {
+          "marks": 5,
+          "label": "End Term Dec 2025–Jan 2026 — Q1(a) / Q1(b)",
+          "question": "Explain the various terms used in Reinforcement Learning. / Describe the RL framework with the help of an example.",
+          "body": "#### Terms\n- **Agent & environment:** the learner and everything it interacts with.\n- **State s, action a, reward r:** the observation, the choice, and the scalar feedback.\n- **Policy π(a|s):** the action-selection rule.\n- **Return Gₜ = rₜ₊₁ + γrₜ₊₂ + …:** total discounted reward; γ ∈ [0,1] discounts later rewards.\n- **Value V(s) / Q(s,a):** expected return from a state / from a state–action pair.\n- **Model:** predicts the environment's next state and reward.\n- **Episode:** one run from start to a terminal state; **exploration vs exploitation** is the trial-vs-greedy choice.\n\n#### Framework with example\n```\nstate sₜ, reward rₜ ──► agent (policy π) ──► action aₜ ──► environment\n                  ◄── next state sₜ₊₁, reward rₜ₊₁ ◄──\n```\nExample — maze robot: the state is the robot's cell; actions are up/down/left/right; a step costs −1 and reaching the goal gives +1; after each move the environment returns the new cell and the reward. The agent stores these transitions and updates its value estimates (TD/Q-learning) so the policy eventually moves toward the goal.",
+          "keywords": "agent, environment, state, action, reward, policy, return, value function, discount factor, exploration"
+        },
+        {
+          "marks": 2.5,
+          "label": "Mid Term Oct 2026 — Q1(a)",
+          "question": "Define Reinforcement Learning. Explain any two important elements of an RL framework.",
+          "body": "**RL** is trial-and-error learning in which an agent chooses actions to maximise cumulative reward from an environment that returns rewards and next states, without being told the correct action.\n\nTwo important elements:\n- **Policy:** the rule π(a|s) that maps states to actions; it defines the agent's behaviour and is what learning ultimately changes.\n- **Value function:** the expected discounted return from a state (or state–action pair); it measures long-term desirability and lets the agent prefer actions that lead to good future states, not only immediate reward.\n\n(Reward signal gives the immediate goal; environment model is optional.)",
+          "keywords": "trial-and-error, policy, value function, immediate reward vs long-term value"
+        }
+      ]
+    },
+    {
+      "id": "ans-mdp",
+      "title": "Markov Decision Process — components, formulation, RL framework",
+      "priority": 8,
+      "papers": ["End Term Dec 2024 (Q3, 12.5)", "Mid Term Oct 2026 (Q2b, 5)"],
+      "versions": [
+        {
+          "marks": 12.5,
+          "label": "End Term Dec 2024 — Q3",
+          "question": "Illustrate about Markov Decision Process and RL Framework.",
+          "body": "#### Definition\nA **Markov Decision Process** formalises the environment for RL. It is the tuple **MDP = (S, A, P, R, γ)** with the Markov property: the next state and reward depend only on the current state and action, not on earlier history.\n\n#### Components\n- **S** — finite set of states.\n- **A** — set of actions available in each state.\n- **P(s′|s,a)** — transition probability of reaching s′ after doing a in s.\n- **R(s,a)** (or R(s,a,s′)) — expected immediate reward.\n- **γ ∈ [0,1]** — discount factor; 0 = myopic, near 1 = far-sighted.\n\nOn top of the MDP, the agent defines a **policy π(a|s)** and learns a **value function** V^π(s) or Q^π(s,a).\n\n#### Formulation with an example\nTake a 2×2 grid (states = 4 cells, actions = up/down/left/right). Reaching the target cell gives **+10** and ends the episode; every other move gives **−1**; transitions are deterministic; γ = 0.9. This is an MDP: S = cells, A = movements, P = deterministic, R = as stated. The optimal value satisfies V*(s) = max_a Σ p(s′,r|s,a)[r + γV*(s′)]; with a terminal state the values can be solved backwards and the greedy policy gives the shortest path.\n\n#### RL framework\n```\n   environment: MDP <S, A, P, R, γ>\n        │ rₜ₊₁, sₜ₊₁\n        ▼\n state sₜ ─► agent (policy π) ─► action aₜ ─► environment      (loop)\n```\n- **Episodic** MDPs end at a terminal state; **continuing** MDPs go on indefinitely.\n- **Fully observable** (state known) vs **partially observable** (POMDP, belief over states).\n- The agent's goal is to find π* that maximises expected return from every state.",
+          "keywords": "tuple (S,A,P,R,γ), Markov property, transition probability, reward function, discount, episodic vs continuing, policy"
+        },
+        {
+          "marks": 5,
+          "label": "Mid Term Oct 2026 — Q2(b)",
+          "question": "What is a Markov Decision Process (MDP)? Explain its components and formulate an RL problem using the MDP framework with a suitable example.",
+          "body": "An **MDP** is the mathematical model of an RL environment: **MDP = (S, A, P, R, γ)**.\n- **S** states, **A** actions.\n- **P(s′|s,a)** transition probabilities (dynamics).\n- **R(s,a)** expected immediate reward.\n- **γ** discount factor.\nThe **Markov property** says the future depends only on the current state and action.\n\n**Formulation example — grid robot:** 2×2 grid, S = the 4 cells, A = {up, down, left, right}, P = deterministic move, R = −1 per move, +10 on reaching the goal (terminal), γ = 0.9. The agent starts at cell 1, chooses moves, receives rewards, and wants a policy π(a|s) maximising expected return. The optimal action at each cell is the one maximising Q*(s,a) from the Bellman equation.",
+          "keywords": "tuple, states, actions, transition, reward, discount, grid example, objective"
+        }
+      ]
+    },
+    {
+      "id": "ans-value-bellman",
+      "title": "Value functions and Bellman equations",
+      "priority": 9,
+      "papers": ["End Term Dec 2025–Jan 2026 (Q2, 12.5)", "Mid Term Oct 2026 (Q2a, 5)"],
+      "versions": [
+        {
+          "marks": 12.5,
+          "label": "End Term Dec 2025–Jan 2026 — Q2",
+          "question": "Derive and explain the Bellman equations for value functions. Why are Bellman equations important in solving RL problems?",
+          "body": "#### Setup\nPolicy **π(a|s)**; return **Gₜ = Rₜ₊₁ + γRₜ₊₂ + …**; state-value **V^π(s) = Eπ[Gₜ | Sₜ=s]**; action-value **Q^π(s,a) = Eπ[Gₜ | Sₜ=s, Aₜ=a]**; dynamics **p(s′,r|s,a)**.\n\n#### Derivation of the state-value Bellman equation\n1. Recursive return identity: **Gₜ = Rₜ₊₁ + γGₜ₊₁**.\n2. Take expectation: V^π(s) = Eπ[Rₜ₊₁ + γGₜ₊₁ | Sₜ=s].\n3. Condition on the action and the one-step outcome, using the Markov property (Gₜ₊₁ depends on history only through Sₜ₊₁):\n   **V^π(s) = Σ_a π(a|s) Σ_{s′,r} p(s′,r|s,a) [ r + γ V^π(s′) ]**\n4. The inner term is the expected one-step reward plus the discounted value of the successor.\n\n#### Action-value and optimality forms\n- **Q^π(s,a) = Σ_{s′,r} p(s′,r|s,a) [ r + γ Σ_a′ π(a′|s′) Q^π(s′,a′) ]**, and V^π(s) = Σ_a π(a|s) Q^π(s,a).\n- Optimal value functions (Bellman **optimality** equations):\n  **V*(s) = max_a Q*(s,a)**,  **Q*(s,a) = E[ r + γ max_a′ Q*(s′,a′) ]**,  **V*(s) = max_a Σ p(s′,r|s,a)[r + γV*(s′)]**.\n\n#### Why they matter\n- They turn an infinite-horizon expectation into a **one-step recursive backup**, so value functions can be computed iteratively without knowing future returns.\n- Every value-based method is a way of applying them: **dynamic programming / value iteration** (full backup), **TD(0)** (sampled backup), **Q-learning** (optimality backup with max), **DQN** (neural approximation of the max backup).\n- Once values are known, the optimal policy is greedy: **π*(s) = argmax_a Q*(s,a)**.",
+          "keywords": "return, V^π, Q^π, transition probabilities, optimality equations, max backup, TD/Q-learning basis"
+        },
+        {
+          "marks": 5,
+          "label": "Mid Term Oct 2026 — Q2(a)",
+          "question": "Explain Policy, Value Function and Action-Value Function in Reinforcement Learning. Also write the Bellman equation for the value function.",
+          "body": "**Policy π(a|s):** the agent's rule for choosing actions — probability of action a in state s. A deterministic policy picks one action per state.\n\n**Value function V^π(s):** expected discounted return starting from state s and following policy π. It measures how good it is to be in that state.\n\n**Action-value function Q^π(s,a):** expected discounted return starting from s, taking action a, then following π. It measures how good a particular action is in that state. Also V^π(s) = Σ_a π(a|s) Q^π(s,a).\n\n**Bellman expectation equation for the value function:**\n```\nV^π(s) = Σ_a π(a|s) Σ_{s′,r} p(s′,r|s,a) [ r + γ V^π(s′) ]\n```\nIt says the value of a state is the expected immediate reward plus the discounted value of the next state. The optimality version replaces the policy average by max: **V*(s) = max_a Σ p(s′,r|s,a)[r + γV*(s′)]**.",
+          "keywords": "policy, V^π, Q^π, immediate reward + discounted next value, expectation equation"
+        }
+      ]
+    },
+    {
+      "id": "ans-dp-properties",
+      "title": "Dynamic programming: two required properties",
+      "priority": null,
+      "papers": ["End Term Dec 2024 (Q1c, 5)"],
+      "versions": [
+        {
+          "marks": 5,
+          "label": "End Term Dec 2024 — Q1(c)",
+          "question": "Explain the two required properties of Dynamic Programming.",
+          "body": "Dynamic programming is a method of solving a large problem by combining solutions to smaller subproblems. It requires two properties:\n\n1. **Optimal substructure:** an optimal solution to the problem contains optimal solutions to its subproblems. In RL, the optimal value of a state is built from the optimal values of successor states — this is exactly the Bellman optimality equation V*(s) = max_a Σ p(s′,r|s,a)[r + γV*(s′)].\n2. **Overlapping subproblems:** the same subproblems occur again and again, so each one only needs to be solved once and stored. In RL, each state's value appears in the backups of all its predecessors; a value table avoids recomputation.\n\nBecause both hold for MDPs, dynamic programming can sweep over all states, repeatedly applying the Bellman backup (value iteration) or alternating evaluation and improvement (policy iteration).\n\n**Restriction:** DP needs the full environment model (P, R) and a small finite state space.",
+          "keywords": "optimal substructure, overlapping subproblems, Bellman backup, memoisation, needs model"
+        }
+      ]
+    },
+    {
+      "id": "ans-mc-td",
+      "title": "Monte Carlo and Temporal-Difference methods",
+      "priority": 11,
+      "papers": ["End Term Dec 2025–Jan 2026 (Q3b, 6.5)", "End Term Dec 2024 (Q1d, 5)"],
+      "versions": [
+        {
+          "marks": 6.5,
+          "label": "End Term Dec 2025–Jan 2026 — Q3(b)",
+          "question": "Differentiate between Monte Carlo and Temporal-Difference (TD) methods.",
+          "body": "Both are **model-free** value-learning methods; they differ in what they use as the update target.\n\n- **Target:** MC uses the actual return Gₜ of the whole episode; TD(0) uses the bootstrap estimate rₜ₊₁ + γV(sₜ₊₁).\n- **Needs episode end:** MC yes — wait for the terminal state; TD(0) no — updates after every step.\n- **Bootstrapping:** no for MC; yes for TD(0).\n- **Bias / variance:** MC unbiased but high variance; TD biased early but lower variance.\n- **Continuing tasks:** MC cannot; TD can.\n- **Update rule:** V(s) ← V(s) + α[Gₜ − V(s)] for MC; V(s) ← V(s) + α[r + γV(s′) − V(s)] for TD(0).\n- **Convergence:** both converge to the true value with enough visits and a small learning rate; MC needs episodic tasks, TD additionally depends on the quality of its estimates.\n\n**Intuition:** MC learns from the actual outcome of a full trial — accurate on average but noisy and slow; TD learns by guess-correction from the next state's current estimate — faster, online, and the basis of SARSA, Q-learning and DQN.\n\n**Key phrase for the exam:** MC = unbiased, high variance, episodic; TD = biased, low variance, online, bootstrapping.",
+          "keywords": "return vs bootstrap, variance, bias, episode, online, model-free, TD(0) update rule"
+        },
+        {
+          "marks": 5,
+          "label": "End Term Dec 2024 — Q1(d)",
+          "question": "List out the requirements for Monte Carlo method.",
+          "body": "- **Model-free:** needs only sampled experience (state–action–reward sequences), not P or R.\n- **Terminal episodes:** the task must be episodic so that a complete return Gₜ can be computed; continuing tasks need truncation.\n- **Complete trajectories:** the full episode (until a terminal state) must be generated under the policy being evaluated.\n- **Visits to states:** each state (or state–action pair) must be visited enough times; first-visit or every-visit averaging.\n- **Policy / exploration:** on-policy MC needs exploring starts or ε-soft policy to cover all actions; off-policy MC uses importance sampling.\n- **Storage:** accumulate returns (sum and count) per state, or keep episodes for updates.\n\n**Update:** V(s) ← V(s) + α[Gₜ − V(s)], where Gₜ is the actual discounted return after the first visit to s.",
+          "keywords": "episodic, complete return, model-free, first-visit vs every-visit, exploring starts, importance sampling"
+        }
+      ]
+    },
+    {
+      "id": "ans-dqn",
+      "title": "Deep Q-Networks — DQN, experience replay, target networks",
+      "priority": null,
+      "papers": ["Mid Term Oct 2026 (Q3b, 5)"],
+      "versions": [
+        {
+          "marks": 5,
+          "label": "Mid Term Oct 2026 — Q3(b)",
+          "question": "Explain the working of a Deep Q-Network (DQN). Discuss the role of experience replay and target networks.",
+          "body": "**Why DQN:** tabular Q-learning needs one table entry per state–action pair; for images or huge state spaces this is impossible. DQN approximates Q(s,a; θ) with a neural network.\n\n**Working:**\n1. Observe state s; choose action a with ε-greedy on Q(s,·; θ).\n2. Store transition (s, a, r, s′, done) in the replay buffer.\n3. Sample a random mini-batch; compute targets y = r + γ max_a′ Q(s′,a′; θ⁻) (0 if done).\n4. Minimise the MSE loss **L(θ) = E[(y − Q(s,a; θ))²]** by gradient descent.\n5. Every C steps copy θ⁻ ← θ (sync target network). Repeat.\n\n**Experience replay:** random sampling from a large buffer breaks the correlation between consecutive frames and reuses rare transitions, improving sample efficiency and stability. It is valid because DQN is **off-policy**.\n\n**Target network:** the regression targets are computed with a periodically frozen copy of the Q-network (θ⁻), so the target does not move in the same step the network is updated. This stabilises training and prevents divergence/oscillation.\n\n**Variants (one line each):** DDQN uses online net to pick the next action and target net to evaluate it (reduces overestimation); Dueling DQN splits Q(s,a) = V(s) + A(s,a); PER samples transitions with probability ∝ |TD error|^α.",
+          "keywords": "function approximation, replay buffer, target network copy, MSE loss, ε-greedy, off-policy, DDQN, Dueling, PER"
+        }
+      ]
+    },
+    {
+      "id": "ans-exploration",
+      "title": "Exploration vs exploitation",
+      "priority": null,
+      "papers": ["Mid Term Oct 2026 (Q1b, 2.5)"],
+      "versions": [
+        {
+          "marks": 2.5,
+          "label": "Mid Term Oct 2026 — Q1(b)",
+          "question": "Differentiate between exploration and exploitation with a suitable example.",
+          "body": "**Exploitation** = choosing the action that currently gives the highest estimated value, to collect reward now. **Exploration** = trying other actions to improve estimates, gaining information that may pay off later.\n\n**Example (restaurant):** always going to your current favourite restaurant exploits; occasionally trying a new place explores — it may be better, but the meal could be worse.\n\n**Trade-off:** pure exploitation can get stuck with a bad early estimate; pure exploration never uses what it learned. The standard solution is **ε-greedy**: with probability ε choose a random action (explore), otherwise the greedy action; decay ε over time (e.g. 1.0 → 0.1).",
+          "keywords": "definition, restaurant/bandit example, ε-greedy, trade-off, decay"
+        }
+      ]
+    },
+    {
+      "id": "ans-tf-keras",
+      "title": "TensorFlow/Keras in RL",
+      "priority": null,
+      "papers": ["End Term Dec 2025–Jan 2026 (Q3a, 6)"],
+      "versions": [
+        {
+          "marks": 6,
+          "label": "End Term Dec 2025–Jan 2026 — Q3(a)",
+          "question": "Discuss the advantages of using TensorFlow/Keras in building RL models.",
+          "body": "- **Easy model building:** Keras layers (Dense, Conv2D, LSTM, BatchNormalization) build Q-networks, policy networks and critics in a few lines.\n- **Automatic differentiation:** tf.GradientTape records operations and computes gradients for custom RL losses (TD error, policy gradient, PPO clip), which model.fit does not handle naturally.\n- **Optimizers:** Adam/RMSprop with learning-rate schedules cover the standard RL optimisers.\n- **GPU/TPU support and performance:** graph compilation (tf.function, XLA) and hardware acceleration make large replay-batch training fast; eager mode helps debugging.\n- **Replay and utilities:** NumPy interoperability, tf.data for pipelines, checkpoints/callbacks, TensorBoard logging; TF-Agents provides ready RL agents (DQN, PPO) and environments.\n- **Deployment:** SavedModel / TFLite for exporting a trained policy.\n- **Keras RL mapping:** e.g. `model = Sequential([Dense(64,'relu'), Dense(n_actions)])`, `model.compile(optimizer=Adam(1e-3), loss='mse')` for DQN.\n\n**Caveat:** Keras is TensorFlow's high-level API (not a separate framework) and does not itself implement RL algorithms; the training loop, replay buffer and target update are written by the user.",
+          "keywords": "layers, GradientTape, optimizers, GPU, tf.function, TensorBoard, TF-Agents, custom training loop"
+        }
+      ]
+    },
+    {
+      "id": "ans-metadata",
+      "title": "Metadata (ambiguous question — flagged)",
+      "priority": null,
+      "papers": ["End Term Dec 2024 (Q1b, 5)"],
+      "confidence": "unverified",
+      "note": "The wording is ambiguous and the term is not in the syllabus. Answer below is an interpretation for the data/ML sense; if the paper meant meta-learning, see Q1(e) of the same paper (answered under meta-learning). Flagged unverified.",
+      "versions": [
+        {
+          "marks": 5,
+          "label": "End Term Dec 2024 — Q1(b)",
+          "question": "What do you mean by Metadata?",
+          "body": "**Metadata is 'data about data'** — descriptive information that explains, organises, finds and validates a dataset without being the data content itself.\n\nExamples in a machine-learning / RL experiment:\n- **Dataset metadata:** feature names and types, shape, units, missing-value counts, label definitions, source and collection date, license.\n- **Experiment metadata:** algorithm name, hyperparameters (learning rate, γ, ε schedule), random seeds, environment version, library/GPU versions, code commit, training duration.\n- **Model metadata:** architecture, parameter count, training data reference, evaluation metrics.\n\nWhy it matters: reproducibility (seeds and versions), governance/lineage (where data came from), validation (schema checks), and searchability (finding the right dataset or run). In RL, logging environment name, seed and hyperparameters as metadata is what makes a result reproducible.\n\n**Note:** metadata is not one of the MDP components (S, A, P, R, γ); the term is not defined in the syllabus, so the paper's intended sense is uncertain.",
+          "keywords": "data about data, schema, provenance/lineage, reproducibility, seed and hyperparameters, not an MDP component"
+        }
+      ]
+    }
+  ]
+}

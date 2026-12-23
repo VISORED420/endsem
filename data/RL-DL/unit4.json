@@ -1,0 +1,339 @@
+{
+  "unit": 4,
+  "title": "Deep Learning for NLP & Computer Vision",
+  "syllabus_ref": "UNIT-IV: Deep Learning for Natural Language Processing (NLP introduction, Vector Space Model of semantics, word vector representations: Continuous Skip-Gram, CBOW, GloVe, evaluations and applications in word similarity and analogy reasoning); Deep Learning for Computer Vision (image segmentation, object detection, automatic image captioning, image generation with GANs, video to text with LSTM models, attention models for computer vision tasks).",
+  "topics": [
+    {
+      "id": "u4-t1",
+      "title": "NLP: introduction, importance and applications",
+      "notes": {
+        "definition": "Natural Language Processing (NLP) is the field of AI that enables computers to understand, process and generate human language — text and speech.",
+        "simple": "Pipeline: acquire text → tokenise → normalise (lowercasing, lemmatisation) → represent (BoW/TF-IDF or embeddings) → model (classifier, RNN/LSTM, transformer) → output (label, translation, answer). Modern NLP is mostly deep: word embeddings plus attention-based transformers.",
+        "example": "Machine translation (English→Hindi), sentiment analysis of reviews, spam filtering, named-entity recognition in news, question answering and chatbots (BERT, GPT).",
+        "formula": "TF-IDF: tf(t,d) × log(N/df(t));  cosine(A,B) = A·B / (‖A‖‖B‖)\nBoW: document → count vector;  word2vec: dense 100–300-d vectors learned from context",
+        "confusion": "NLP is not only translation or text generation — it includes understanding tasks (classification, extraction, QA). Tokenisation is language-dependent (Chinese has no spaces). Embeddings are learned from data, not hand-crafted."
+      },
+      "mcqs": [
+        {
+          "id": "u4m1",
+          "q": "Which of these is NOT a typical NLP application?",
+          "options": ["Machine translation", "Sentiment analysis", "Named-entity recognition", "Image denoising"],
+          "answer": 3,
+          "explanation": "Translation, sentiment analysis and NER all operate on text and are core NLP tasks. Image denoising is a computer-vision/image-processing task working on pixels, not language.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        },
+        {
+          "id": "u4m2",
+          "q": "Deep learning improved NLP mainly because:",
+          "options": [
+            "Distributed word embeddings and sequence models (RNN/LSTM, transformers) learn context and meaning from raw text, cutting manual feature engineering",
+            "It removed the need for any training data",
+            "It replaced tokenisation with images",
+            "It made grammar rules explicit in the model"
+          ],
+          "answer": 0,
+          "explanation": "Before deep learning, NLP relied on hand-crafted features (n-grams, POS tags). Word embeddings learn meaning from context and RNN/transformer layers model word order and long-range dependencies end-to-end, improving accuracy across tasks.",
+          "source": "pyq", "year": "End Term Dec 2024", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u4-t2",
+      "title": "Vector Space Model",
+      "notes": {
+        "definition": "The Vector Space Model represents each document or query as a vector of term weights in a T-dimensional term space, so text similarity becomes vector similarity.",
+        "simple": "Each term is an axis; weight by tf-idf (high for terms frequent in this document but rare across documents). Documents are sparse vectors; compare them with the cosine of the angle between vectors rather than raw distance, so document length does not bias the score.",
+        "example": "Query 'RL exam': build its tf-idf vector; a document containing both 'RL' and 'exam' has a high cosine with the query and ranks first.",
+        "formula": "d = (w₁, w₂, …, w_T);  w_t = tf(t,d) · idf(t);  idf(t) = log(N / df(t))\ncos(q,d) = (q·d)/(‖q‖‖d‖) = Σ_t q_t d_t / ( √Σ_t q_t² · √Σ_t d_t² )",
+        "confusion": "VSM ignores word order and context (bag of words): 'dog bites man' ≈ 'man bites dog'. Cosine 1 means same direction, not identical length; 0 means orthogonal. TF-IDF is a weighting scheme used inside VSM, not a model of its own."
+      },
+      "mcqs": [
+        {
+          "id": "u4m3",
+          "q": "In the Vector Space Model, a document is represented as:",
+          "options": [
+            "A vector of term weights (e.g. tf-idf) in term space, compared with cosine similarity",
+            "A sequence of pixel values",
+            "A hidden state of an LSTM",
+            "A probability distribution over classes"
+          ],
+          "answer": 0,
+          "explanation": "VSM maps each document/query to a vector whose dimensions are vocabulary terms, weighted by tf-idf. Relevance is ranked by cosine similarity (angle) between query and document vectors.",
+          "source": "pyq", "year": "End Term Dec 2024", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u4-t3",
+      "title": "Word representations: skip-gram, CBOW, GloVe and evaluations",
+      "notes": {
+        "definition": "Word embeddings map words to dense low-dimensional vectors where similar words are close. Word2Vec's Skip-gram and CBOW learn them from local context; GloVe learns them from global co-occurrence statistics.",
+        "simple": "word2vec trains a shallow network on a self-supervised prediction task. CBOW predicts the target word from the surrounding context words (averaged). Skip-gram takes the centre word and predicts each context word in a window. Either way, the learned weights become the word vectors.",
+        "example": "Sentence 'The cat sat on the ___': CBOW uses context {The, cat, sat, on} to predict 'mat'. Skip-gram takes centre 'cat' and predicts {The, sat, on}. GloVe factorises a corpus-wide co-occurrence matrix.",
+        "formula": "CBOW: (1/T) Σₜ log p(wₜ | wₜ₋ₘ…wₜ₋₁, wₜ₊₁…wₜ₊ₘ)\nSkip-gram: (1/T) Σₜ Σ_{−m≤j≤m, j≠0} log p(wₜ₊ⱼ | wₜ)\np(o|c) = exp(v_oᵀ v_c) / Σ_w exp(v_wᵀ v_c)\nGloVe: minimise Σ f(X_ij) ( wᵢᵀw̃ⱼ + bᵢ + b̃ⱼ − log X_ij )²",
+        "confusion": "CBOW predicts the target from context; Skip-gram predicts context from the target — not the reverse. CBOW is faster and better for frequent words; Skip-gram is slower but better for rare words and small datasets. GloVe is matrix factorisation of global counts, not a prediction task. Evaluations: word similarity (cosine vs human similarity ratings, e.g. WordSim-353) and analogy reasoning (king − man + woman ≈ queen)."
+      },
+      "mcqs": [
+        {
+          "id": "u4m4",
+          "q": "Which model predicts the target (centre) word from its surrounding context words?",
+          "options": ["CBOW", "Skip-gram", "GloVe", "TF-IDF"],
+          "answer": 0,
+          "explanation": "Continuous Bag-of-Words averages the context words and predicts the centre word. Skip-gram does the opposite: given the centre word, it predicts each context word in the window.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        },
+        {
+          "id": "u4m5",
+          "q": "Compared with CBOW, the Skip-gram model:",
+          "options": [
+            "Takes a single target word and predicts its context words; works better for rare words and small datasets but trains slower",
+            "Predicts the target word from context and is always faster",
+            "Uses a global co-occurrence matrix",
+            "Is a type of recurrent neural network"
+          ],
+          "answer": 0,
+          "explanation": "Skip-gram makes one prediction per (centre, context) pair, so rare words get many training signals and the vectors are better for them — at the cost of more compute. CBOW averages the context and is faster. GloVe is the count-based method.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        },
+        {
+          "id": "u4m6",
+          "q": "GloVe differs from word2vec mainly because it:",
+          "options": [
+            "Factorises a global word–word co-occurrence matrix, weighting by co-occurrence counts",
+            "Is a character-level convolutional model",
+            "Uses a recurrent encoder over sentences",
+            "Requires labelled sentiment data"
+          ],
+          "answer": 0,
+          "explanation": "GloVe (Global Vectors) builds a global co-occurrence matrix X_ij and fits vectors wᵢ, w̃ⱼ so that wᵢᵀw̃ⱼ + bᵢ + b̃ⱼ approximates log X_ij. word2vec instead predicts context words from local windows with a shallow network.",
+          "source": "generated", "confidence": "verified"
+        },
+        {
+          "id": "u4m7",
+          "q": "If vector('king') − vector('man') + vector('woman') is close to vector('queen'), this demonstrates:",
+          "options": [
+            "Linear analogy structure in the embedding space",
+            "Random noise in the embeddings",
+            "That the model memorised the sentence",
+            "That embeddings ignore semantics"
+          ],
+          "answer": 0,
+          "explanation": "Word embeddings often encode directions that correspond to relations (gender, tense, plural). The offset 'king − man' is approximately the 'male → female' direction, so adding 'woman' lands near 'queen'. This is evaluated as analogy reasoning.",
+          "source": "generated", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u4-t4",
+      "title": "Image segmentation",
+      "notes": {
+        "definition": "Image segmentation partitions an image into meaningful regions at pixel level: semantic segmentation labels every pixel with a class; instance segmentation separates individual objects; panoptic segmentation combines both.",
+        "simple": "Classification gives one label for the whole image, detection gives boxes, segmentation gives a label mask at pixel resolution. Classical methods: thresholding, region growing, clustering, watershed, graph cuts, active contours. Deep methods: FCN, U-Net (encoder–decoder with skip connections), DeepLab (atrous convolution), Mask R-CNN (instances).",
+        "example": "Medical MRI: label tumour pixels; self-driving: label road, car and pedestrian pixels; Mask R-CNN for individual people in a crowd.",
+        "formula": "Pixel accuracy = Σᵢ C_ii / Σᵢⱼ C_ij\nIoU (class c) = TP / (TP + FP + FN);  Dice = 2TP / (2TP + FP + FN)\nU-Net: encoder (conv + downsampling) → decoder (upsampling) + skip connections",
+        "confusion": "Semantic segmentation does not distinguish two instances of the same class; instance segmentation does. Detection boxes vs segmentation masks: both localise, masks are dense per-pixel. Evaluation is per-pixel (IoU/Dice), not per-image accuracy."
+      },
+      "mcqs": [
+        {
+          "id": "u4m8",
+          "q": "The task that assigns a class label to every pixel of an image is called:",
+          "options": ["Semantic segmentation", "Image classification", "Object detection", "Image captioning"],
+          "answer": 0,
+          "explanation": "Semantic segmentation predicts a label for every pixel (all cars share one 'car' class). Classification gives a single image-level label, detection gives bounding boxes, captioning gives a sentence.",
+          "source": "generated", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u4-t5",
+      "title": "Object detection",
+      "notes": {
+        "definition": "Object detection locates and classifies objects in an image, outputting bounding boxes with class labels and confidence scores.",
+        "simple": "Two-stage detectors (R-CNN family) first generate region proposals, then classify and refine each region. One-stage detectors (YOLO, SSD) densely regress boxes and class scores in a single forward pass — fast and real-time. Post-processing: confidence thresholding and non-maximum suppression (NMS).",
+        "example": "Self-driving: detect cars, pedestrians and signs; YOLO runs at real-time frame rates. R-CNN uses selective search proposals and a CNN per region; Fast R-CNN shares conv features with RoI pooling; Faster R-CNN adds a region proposal network (RPN).",
+        "formula": "Box = (x, y, w, h) or (x_min, y_min, x_max, y_max)\nIoU = area(B_pred ∩ B_gt) / area(B_pred ∪ B_gt)\nYOLO grid: each cell predicts B boxes (confidence) + C class probabilities; NMS keeps the highest-confidence box among overlapping ones",
+        "confusion": "Detection is not classification: classification says what, detection says what and where. One-stage is not always better — two-stage detectors remain stronger on small objects. NMS removes duplicate boxes; it does not create proposals."
+      },
+      "mcqs": [
+        {
+          "id": "u4m9",
+          "q": "Two-stage object detectors such as Faster R-CNN first:",
+          "options": [
+            "Generate region proposals and then classify/refine each region",
+            "Apply a single regression to the whole image",
+            "Cluster pixels by colour",
+            "Generate realistic images"
+          ],
+          "answer": 0,
+          "explanation": "Stage 1 is a region proposal network (or selective search in R-CNN) that proposes candidate boxes; stage 2 classifies each proposal and refines the box. One-stage detectors like YOLO skip proposals and predict directly.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        },
+        {
+          "id": "u4m10",
+          "q": "Why is YOLO popular for real-time detection?",
+          "options": [
+            "It is a single-stage detector that predicts boxes and classes in one forward pass",
+            "It is a two-stage detector with region proposals",
+            "It uses an LSTM over frames",
+            "It compares images by cosine similarity"
+          ],
+          "answer": 0,
+          "explanation": "YOLO formulates detection as one regression over a grid: confidence and class scores for boxes come directly from one CNN pass, avoiding a separate proposal stage. That speed makes it suitable for real-time video.",
+          "source": "generated", "confidence": "verified"
+        },
+        {
+          "id": "u4m11",
+          "q": "Non-maximum suppression (NMS) is used in object detection to:",
+          "options": [
+            "Remove overlapping low-confidence boxes, keeping the best one per object",
+            "Increase the number of proposals",
+            "Filter captions by keywords",
+            "Compute the IoU ground-truth labels"
+          ],
+          "answer": 0,
+          "explanation": "After prediction many boxes overlap for the same object. NMS sorts by confidence, keeps the best, and removes boxes whose IoU with kept boxes exceeds a threshold — eliminating duplicates.",
+          "source": "generated", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u4-t6",
+      "title": "Automatic image captioning",
+      "notes": {
+        "definition": "Automatic image captioning generates a natural-language description of an image. The classic deep architecture is a CNN encoder that extracts visual features and an RNN/LSTM (or transformer) decoder that emits the caption word by word.",
+        "simple": "The CNN encodes the image into a feature vector; the decoder starts from a <start> token and predicts the next word from the previous words plus the image features until <end>. Training maximises the likelihood of reference captions; evaluation uses BLEU, METEOR and CIDEr. Attention lets the decoder focus on the relevant image region for each word.",
+        "example": "Show-and-tell (Vinyals et al., 2015): CNN feature fed to an LSTM decoder; attention-based captioning improves by attending to regions; video-to-text extends this over frames.",
+        "formula": "Encoder: v = CNN(I);  Decoder: p(yₜ | y₁…yₜ₋₁, v) = softmax(W hₜ)\nL = −Σₜ log p(yₜ* | y₁…yₜ₋₁, v)\nBLEU = weighted n-gram precision (with brevity penalty) vs reference captions",
+        "confusion": "Captioning is not detection written as words — it is sequence generation, so the output has variable length. The classic pattern is CNN encoder + LSTM decoder, not an RNN encoder. Greedy decoding vs beam search changes output quality."
+      },
+      "mcqs": [
+        {
+          "id": "u4m12",
+          "q": "A typical image captioning architecture uses:",
+          "options": [
+            "A CNN encoder to extract visual features and an RNN/LSTM decoder to generate words (often with attention)",
+            "An MLP only",
+            "A GAN discriminator only",
+            "TF-IDF vectors with cosine similarity"
+          ],
+          "answer": 0,
+          "explanation": "The CNN produces a visual feature vector (or spatial feature map); the decoder RNN/LSTM generates the caption token by token conditioned on those features. Attention variants let the decoder attend to different image regions per word.",
+          "source": "pyq", "year": "End Term Dec 2024", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u4-t7",
+      "title": "Generative adversarial networks (GANs)",
+      "notes": {
+        "definition": "A GAN (Goodfellow et al., 2014) trains two networks adversarially: a generator G maps random noise z to synthetic samples, and a discriminator D predicts whether a sample is real or fake.",
+        "simple": "G tries to fool D; D tries to tell real from generated. Training alternates: update D on real and fake batches, then update G from D's gradient using the non-saturating loss. At equilibrium G produces samples indistinguishable from real data. Variants: DCGAN (convolutional), conditional GAN, WGAN, StyleGAN, Pix2Pix/CycleGAN for image-to-image.",
+        "example": "Face generation (StyleGAN), image super-resolution, photo editing, data augmentation. Conditional GAN: generate an image of 'cat' by conditioning on the label.",
+        "formula": "min_G max_D V(D,G) = E_{x∼p_data}[log D(x)] + E_{z∼p_z}[log(1 − D(G(z)))]\nDiscriminator loss: −[ log D(x) + log(1 − D(G(z))) ]\nGenerator (non-saturating) loss: −log D(G(z))",
+        "confusion": "The discriminator is discarded after training; only G is used to generate. GANs are not autoencoders (the generator uses noise, not reconstruction of an input). GANs suffer from unstable training and mode collapse; diffusion models are a separate generative family, not GANs."
+      },
+      "mcqs": [
+        {
+          "id": "u4m13",
+          "q": "A GAN is trained by:",
+          "options": [
+            "A minimax game between a generator that maps noise to samples and a discriminator that distinguishes real from fake",
+            "Maximising a single cross-entropy loss on labels",
+            "Clustering pixels",
+            "Solving a linear regression"
+          ],
+          "answer": 0,
+          "explanation": "The generator minimises and the discriminator maximises V(D,G) = E[log D(x)] + E[log(1 − D(G(z)))]. The two networks improve against each other until generated samples are hard to distinguish from real data.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        },
+        {
+          "id": "u4m14",
+          "q": "The GAN generator's objective is to:",
+          "options": ["Produce samples that the discriminator classifies as real", "Classify real vs fake images", "Label every pixel", "Compute the attention map"],
+          "answer": 0,
+          "explanation": "G is updated to increase D(G(z)) — i.e. make fake samples look real (non-saturating loss −log D(G(z))). Classifying real vs fake is the discriminator's job.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u4-t8",
+      "title": "Video-to-text with LSTM and attention models for computer vision",
+      "notes": {
+        "definition": "Video-to-text (video captioning) generates a sentence describing a video. Frame features are extracted per time step and decoded by an LSTM (or transformer). Attention models weight image regions or frames so the decoder focuses on the relevant part for each word.",
+        "simple": "Video: sample frames → CNN features (or 3D CNN/video encoder) → temporal model over frames → decoder emits words. Attention replaces a single fixed vector: at each decoding step, compute scores over spatial positions or frames, softmax to weights, take a weighted sum and feed it to the decoder. The weights show where the model looked.",
+        "example": "Frame features via ResNet → temporal attention → LSTM caption. Spatial attention in image captioning: the word 'ball' attends to the ball region. Attention is also the core of ViT and DETR detection.",
+        "formula": "eₜ,ᵢ = wᵀ tanh(W_a h_{t−1} + U_a vᵢ);  αₜ,ᵢ = softmax(eₜ,ᵢ);  cₜ = Σᵢ αₜ,ᵢ vᵢ\nhₜ = LSTM(h_{t−1}, [y_{t−1}, cₜ]);  yₜ = softmax(W_o hₜ)\nVideo: vᵢ = CNN(frameᵢ) or 3D-CNN clip features; temporal attention over i = 1…T",
+        "confusion": "Attention is not a separate network type — it is a layer that computes a weighted pooling. The weights sum to 1 over positions (softmax over space/time). Transformers use self-attention and process all positions in parallel, unlike the sequential LSTM decoder."
+      },
+      "mcqs": [
+        {
+          "id": "u4m15",
+          "q": "Attention models help computer vision tasks by:",
+          "options": [
+            "Computing weights over image regions or feature maps so the model focuses on the most relevant parts for the task",
+            "Increasing the image resolution",
+            "Replacing the loss function",
+            "Removing the need for training data"
+          ],
+          "answer": 0,
+          "explanation": "Attention scores each spatial position (or frame) and takes a weighted sum of features, so the decoder can focus on the region relevant to the current word or decision. It is interpretable and core to captions, detection (DETR) and ViTs.",
+          "source": "generated", "confidence": "verified"
+        }
+      ]
+    }
+  ],
+  "descriptive": [
+    {
+      "id": "u4d1",
+      "q": "What is Natural Language Processing (NLP)? Explain its importance in AI. Discuss various applications of NLP.",
+      "marks": 12.5,
+      "source": "pyq",
+      "year": "End Term Dec 2025–Jan 2026",
+      "qno": "Q8",
+      "outline": [
+        "Definition: NLP is the branch of AI that enables computers to understand, interpret and generate human language (text and speech). It bridges human communication and machine computation.",
+        "Pipeline/stages: text acquisition → tokenisation → normalisation (lowercasing, stemming/lemmatisation, stop words) → representation (BoW, TF-IDF, word embeddings, contextual embeddings) → model (classifier, RNN/LSTM, transformer) → output; evaluation (accuracy, F1, BLEU).",
+        "Importance in AI: language is the main human–machine interface; unstructured text is most of the world's data; enables AI to access knowledge, answer questions, translate, summarise, assist — and is the basis of chatbots, search, voice assistants and LLMs. Challenges: ambiguity, context, sarcasm, multilingual and low-resource languages, bias.",
+        "Levels: lexical/morphological, syntactic (parsing), semantic, discourse/pragmatic.",
+        "Applications: machine translation, sentiment analysis, text classification/spam detection, named-entity recognition, information extraction, question answering, summarisation, chat assistants, speech recognition (ASR), text-to-speech, spell/grammar checking, search and recommendation.",
+        "Deep learning in NLP: word2vec/GloVe embeddings, RNN/LSTM sequence models, attention and transformers (BERT, GPT); pretraining on large corpora then fine-tuning."
+      ],
+      "marking_guide": "12.5 marks: definition 2 · pipeline/levels 2.5 · importance 3 · applications 3.5 · deep-learning link 1.5."
+    },
+    {
+      "id": "u4d2",
+      "q": "Describe different methods of object detection in computer vision. Explain how Generative Adversarial Networks (GANs) are used for image generation.",
+      "marks": 12.5,
+      "source": "pyq",
+      "year": "End Term Dec 2025–Jan 2026",
+      "qno": "Q9",
+      "outline": [
+        "Object detection task: localise objects with bounding boxes and classify them with confidence; distinguish from classification (what) and segmentation (per-pixel).",
+        "Two-stage methods: R-CNN — selective search proposals + CNN per region (slow); Fast R-CNN — shared conv features + RoI pooling + multi-task loss; Faster R-CNN — region proposal network (RPN) + classifier; accuracy strong, speed moderate.",
+        "One-stage methods: YOLO — grid-based single regression pass; SSD — multi-scale default boxes; RetinaNet/FCOS with focal loss; real-time speed.",
+        "Key components/metrics: backbone (CNN), anchors/proposals, IoU, confidence threshold, non-max suppression, mAP.",
+        "GAN definition: generator G(z) maps noise to synthetic image; discriminator D(x) outputs real/fake probability; alternating minimax training with minimax objective V(D,G) = E[log D(x)] + E[log(1 − D(G(z)))].",
+        "GAN for image generation: DCGAN (conv layers), conditional GAN (class-conditioned), Pix2Pix/CycleGAN (image-to-image translation), StyleGAN (high-quality faces), super-resolution; applications: data augmentation, photo editing, art, medical synthetic images. Challenges: instability, mode collapse, evaluation (FID/IS)."
+      ],
+      "marking_guide": "12.5 marks: detection task 1.5 · two-stage 3 · one-stage 2.5 · metrics/components 1.5 · GAN mechanism + objective 2.5 · GAN variants/applications 1.5."
+    },
+    {
+      "id": "u4d3",
+      "q": "Draw and explain the deep learning architecture for Computer Vision.",
+      "marks": 12.5,
+      "source": "pyq",
+      "year": "End Term Dec 2024",
+      "qno": "Q9",
+      "outline": [
+        "Overall: input image → convolutional backbone (feature extraction) → task-specific head (classification / detection / segmentation / captioning).",
+        "Backbone diagram: Input (H×W×C) → [Conv + BN + ReLU] ×2 → Pool → [Conv blocks] → Pool … → feature maps (deep, small spatial, many channels); residual connections (ResNet) to train depth.",
+        "Heads: (a) classification — global average pooling + flatten + dense + softmax; (b) detection — region proposal/anchors + box regression + class head (R-CNN/YOLO); (c) segmentation — encoder–decoder with upsampling/skip connections (U-Net/FCN); (d) captioning — CNN encoder → LSTM/attention decoder; (e) recognition/embedding — metric learning.",
+        "Key operations/formulas: conv output size ((W−K+2P)/S)+1; pooling downsamples; flatten; softmax; features become more abstract with depth.",
+        "Modern extensions: attention/Vision Transformer (patch embeddings → self-attention), transfer learning from ImageNet, augmentation, batch norm, dropout.",
+        "Applications: autonomous driving (detection/segmentation), face recognition, medical imaging, OCR, surveillance, image captioning. Note real-time constraints motivate lightweight models (MobileNet, quantisation)."
+      ],
+      "marking_guide": "12.5 marks: diagram 4 · backbone layers explained 3 · task heads 3 · formulas/extensions 1.5 · applications 1."
+    }
+  ]
+}

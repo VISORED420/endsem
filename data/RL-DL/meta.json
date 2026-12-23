@@ -1,0 +1,18 @@
+{
+  "id": "RL-DL",
+  "name": "Reinforcement Learning and Deep Learning",
+  "short": "RL-DL",
+  "code": "ML-409T",
+  "units": [
+    {"n": 1, "title": "RL Foundation & Tabular Methods", "file": "unit1.json"},
+    {"n": 2, "title": "Policy Optimization, Model-Based RL & Advances", "file": "unit2.json"},
+    {"n": 3, "title": "Deep Learning & Neural Networks", "file": "unit3.json"},
+    {"n": 4, "title": "Deep Learning for NLP & Computer Vision", "file": "unit4.json"}
+  ],
+  "answers": [
+    {"unit": 1, "file": "answers/unit1.json"},
+    {"unit": 2, "file": "answers/unit2.json"},
+    {"unit": 3, "file": "answers/unit3.json"},
+    {"unit": 4, "file": "answers/unit4.json"}
+  ]
+}

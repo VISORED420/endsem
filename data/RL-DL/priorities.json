@@ -1,0 +1,135 @@
+{
+  "subject": "RL-DL",
+  "basis": "Counted from the 3 papers in pyq/ (End Term Dec 2024, End Term Dec 2025-Jan 2026, Mid Term Oct 2026). A repeated topic appears in at least 2 papers. Order: number of papers, then total marks.",
+  "repeated": [
+    {
+      "rank": 1, "answerId": "ans-rl-basics", "topic": "RL definition, terms, features, elements and framework",
+      "comment": "Asked in every paper; the 12.5-mark 'features and elements' question is the anchor answer.",
+      "appearances": [
+        {"paper": "End Term Dec 2024", "qno": "Q1(a), Q2", "marks": 17.5},
+        {"paper": "End Term Dec 2025–Jan 2026", "qno": "Q1(a), Q1(b)", "marks": 10},
+        {"paper": "Mid Term Oct 2026", "qno": "Q1(a)", "marks": 2.5}
+      ],
+      "count": 3, "total_marks": 30
+    },
+    {
+      "rank": 2, "answerId": "ans-policy-methods", "topic": "Policy-based methods, policy optimization, REINFORCE",
+      "comment": "Policy vs value-based asked in all 3; REINFORCE was a 5-mark mid-term question.",
+      "appearances": [
+        {"paper": "End Term Dec 2024", "qno": "Q4", "marks": 12.5},
+        {"paper": "End Term Dec 2025–Jan 2026", "qno": "Q1(c)", "marks": 5},
+        {"paper": "Mid Term Oct 2026", "qno": "Q1(d), Q3(a)", "marks": 7.5}
+      ],
+      "count": 3, "total_marks": 25
+    },
+    {
+      "rank": 3, "answerId": "ans-model-based", "topic": "Model-based vs model-free RL",
+      "comment": "Asked in all 3 papers, including a 12.5-mark 'working with an example' question.",
+      "appearances": [
+        {"paper": "End Term Dec 2024", "qno": "Q5", "marks": 12.5},
+        {"paper": "End Term Dec 2025–Jan 2026", "qno": "Q1(d)", "marks": 5},
+        {"paper": "Mid Term Oct 2026", "qno": "Q4(a)", "marks": 5}
+      ],
+      "count": 3, "total_marks": 22.5
+    },
+    {
+      "rank": 4, "answerId": "ans-meta-marl", "topic": "Meta-learning (and MARL)",
+      "comment": "In all 3 papers; the Dec 2025 paper bundles meta-learning with MARL for 12.5 marks.",
+      "appearances": [
+        {"paper": "End Term Dec 2024", "qno": "Q1(e)", "marks": 5},
+        {"paper": "End Term Dec 2025–Jan 2026", "qno": "Q5", "marks": 12.5},
+        {"paper": "Mid Term Oct 2026", "qno": "Q1(c)", "marks": 2.5}
+      ],
+      "count": 3, "total_marks": 20
+    },
+    {
+      "rank": 5, "answerId": "ans-cnn", "topic": "Deep learning for computer vision — CNN, object detection, GANs, CV architectures",
+      "comment": "Unit IV is always asked; 2024 asked CNN (Q7) and CV architecture (Q9); 2025-26 asked object detection + GANs (Q9).",
+      "appearances": [
+        {"paper": "End Term Dec 2024", "qno": "Q7, Q9", "marks": 25},
+        {"paper": "End Term Dec 2025–Jan 2026", "qno": "Q9", "marks": 12.5}
+      ],
+      "count": 2, "total_marks": 37.5
+    },
+    {
+      "rank": 6, "answerId": "ans-nlp", "topic": "Deep learning for NLP — NLP definition, importance, applications, DL applied to NLP",
+      "comment": "12.5 marks in both end-term papers.",
+      "appearances": [
+        {"paper": "End Term Dec 2024", "qno": "Q8", "marks": 12.5},
+        {"paper": "End Term Dec 2025–Jan 2026", "qno": "Q8", "marks": 12.5}
+      ],
+      "count": 2, "total_marks": 25
+    },
+    {
+      "rank": 7, "answerId": "ans-dl-basics", "topic": "Deep learning fundamentals — what DL is, relation to ML, working principle",
+      "comment": "Short 5-mark part in both end terms plus the 12.5-mark 'working principle' question in 2024.",
+      "appearances": [
+        {"paper": "End Term Dec 2024", "qno": "Q1(f), Q6", "marks": 17.5},
+        {"paper": "End Term Dec 2025–Jan 2026", "qno": "Q1(f)", "marks": 5}
+      ],
+      "count": 2, "total_marks": 22.5
+    },
+    {
+      "rank": 8, "answerId": "ans-mdp", "topic": "Markov Decision Process — components, formulation, RL framework",
+      "comment": "Tied at 17.5 with rows 9-10; ordered by most recent appearance (Oct 2026 mid-term).",
+      "appearances": [
+        {"paper": "End Term Dec 2024", "qno": "Q3", "marks": 12.5},
+        {"paper": "Mid Term Oct 2026", "qno": "Q2(b)", "marks": 5}
+      ],
+      "count": 2, "total_marks": 17.5
+    },
+    {
+      "rank": 9, "answerId": "ans-value-bellman", "topic": "Value functions and Bellman equations",
+      "comment": "Tied at 17.5; most recent appearance Oct 2026 mid-term.",
+      "appearances": [
+        {"paper": "End Term Dec 2025–Jan 2026", "qno": "Q2", "marks": 12.5},
+        {"paper": "Mid Term Oct 2026", "qno": "Q2(a)", "marks": 5}
+      ],
+      "count": 2, "total_marks": 17.5
+    },
+    {
+      "rank": 10, "answerId": "ans-nn-perceptron", "topic": "Neural networks — definition, types, applications, perceptron",
+      "comment": "Tied at 17.5; most recent appearance Jan 2026.",
+      "appearances": [
+        {"paper": "End Term Dec 2024", "qno": "Q1(g)", "marks": 5},
+        {"paper": "End Term Dec 2025–Jan 2026", "qno": "Q6", "marks": 12.5}
+      ],
+      "count": 2, "total_marks": 17.5
+    },
+    {
+      "rank": 11, "answerId": "ans-mc-td", "topic": "Monte Carlo and Temporal-Difference methods",
+      "comment": "Monte Carlo requirements in 2024, MC vs TD in 2025-26.",
+      "appearances": [
+        {"paper": "End Term Dec 2024", "qno": "Q1(d)", "marks": 5},
+        {"paper": "End Term Dec 2025–Jan 2026", "qno": "Q3(b)", "marks": 6.5}
+      ],
+      "count": 2, "total_marks": 11.5
+    }
+  ],
+  "watch": [
+    {"topic": "Deep Q-Networks — DQN, experience replay, target networks", "answerId": "ans-dqn",
+     "appearances": [{"paper": "Mid Term Oct 2026", "qno": "Q3(b)", "marks": 5, "note": "same semester; DQN family is explicitly in Unit I syllabus"}]},
+    {"topic": "Actor-Critic methods — A2C vs A3C", "answerId": "ans-actor-critic",
+     "appearances": [{"paper": "End Term Dec 2025–Jan 2026", "qno": "Q4", "marks": 12.5}]},
+    {"topic": "Cost function, backpropagation and gradient descent", "answerId": "ans-backprop",
+     "appearances": [{"paper": "End Term Dec 2025–Jan 2026", "qno": "Q7", "marks": 12.5}]},
+    {"topic": "Activation functions — sigmoid, tanh, ReLU", "answerId": "ans-activations",
+     "appearances": [{"paper": "End Term Dec 2025–Jan 2026", "qno": "Q1(g)", "marks": 5}]},
+    {"topic": "Long Short-Term Memory (LSTM)", "answerId": "ans-lstm",
+     "appearances": [{"paper": "End Term Dec 2025–Jan 2026", "qno": "Q1(e)", "marks": 5}]},
+    {"topic": "Continuous Skip-Gram vs CBOW", "answerId": "ans-skipgram-cbow",
+     "appearances": [{"paper": "End Term Dec 2025–Jan 2026", "qno": "Q1(h)", "marks": 5}]},
+    {"topic": "Advantages of TensorFlow/Keras for RL models", "answerId": "ans-tf-keras",
+     "appearances": [{"paper": "End Term Dec 2025–Jan 2026", "qno": "Q3(a)", "marks": 6}]},
+    {"topic": "Real-world applications of RL and their challenges", "answerId": "ans-realworld",
+     "appearances": [{"paper": "Mid Term Oct 2026", "qno": "Q4(b)", "marks": 5}]},
+    {"topic": "Exploration vs exploitation", "answerId": "ans-exploration",
+     "appearances": [{"paper": "Mid Term Oct 2026", "qno": "Q1(b)", "marks": 2.5}]},
+    {"topic": "Two required properties of Dynamic Programming", "answerId": "ans-dp-properties",
+     "appearances": [{"paper": "End Term Dec 2024", "qno": "Q1(c)", "marks": 5}]},
+    {"topic": "Vector Space Model", "answerId": "ans-vsm",
+     "appearances": [{"paper": "End Term Dec 2024", "qno": "Q1(h)", "marks": 5}]},
+    {"topic": "Metadata", "answerId": "ans-metadata",
+     "appearances": [{"paper": "End Term Dec 2024", "qno": "Q1(b)", "marks": 5, "note": "ambiguous wording, not a syllabus term; answer flagged as interpretation"}]}
+  ]
+}

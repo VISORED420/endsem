@@ -1,0 +1,109 @@
+{
+  "unit": 3,
+  "answers": [
+    {
+      "id": "ans-dl-basics",
+      "title": "Deep learning — definition, relation to ML, working principle",
+      "priority": 7,
+      "papers": ["End Term Dec 2024 (Q1f, 5; Q6, 12.5)", "End Term Dec 2025–Jan 2026 (Q1f, 5)"],
+      "versions": [
+        {
+          "marks": 12.5,
+          "label": "End Term Dec 2024 — Q6",
+          "question": "Discuss the working principle of deep learning with practical examples.",
+          "body": "#### What deep learning is\nDeep learning is the subfield of machine learning that uses **neural networks with many hidden layers** to learn representations directly from raw data instead of hand-crafted features. It sits inside ML: AI ⊃ ML ⊃ DL.\n\n#### Working principle\n1. **Layered representation learning:** each layer transforms its input into a slightly more abstract representation. Early layers capture local/simple patterns; deeper layers combine them into complex concepts (edges → textures → parts → objects).\n2. **Forward pass:** h^(l) = φ(W^(l) h^(l−1) + b^(l)); the output layer produces ŷ (softmax/sigmoid/linear).\n3. **Loss:** L(ŷ, y) — cross-entropy for classification, MSE for regression — measures disagreement with the label.\n4. **Backpropagation:** the chain rule sends ∂L/∂W through all layers, giving gradients for every weight.\n5. **Optimisation:** gradient descent variants (SGD, Adam) update W ← W − η∂L/∂W over mini-batches, over many epochs.\n6. **Generalisation aids:** non-linear activations (ReLU), dropout, batch norm, regularisation, data augmentation.\n\n#### Practical examples\n- **Image classification (CNN):** pixels → conv filters detect edges, then textures and objects; Softmax gives class probabilities (face unlock, medical image screening).\n- **Speech recognition (RNN/LSTM):** audio spectrogram → phoneme and word sequence (voice assistants).\n- **Machine translation / LLMs (Transformers):** tokens → embeddings → attention layers → next-token probabilities (Google Translate, chatbots).\n- **Image generation (GAN):** generator turns noise into realistic images.\n- **Reinforcement learning (DQN):** raw Atari frames → convolutional layers → Q-values; AlphaGo/AlphaZero combine deep networks with tree search.\n\n#### Why it works now\nLarge datasets, GPU parallelism, ReLU-family activations, better optimisers and architectures made deep networks trainable, replacing feature engineering with end-to-end learning.",
+          "keywords": "representation learning, hidden layers, feature hierarchy, forward pass, loss, backprop, gradient descent, CNN/RNN/Transformer examples"
+        },
+        {
+          "marks": 5,
+          "label": "End Term Dec 2025–Jan 2026 — Q1(f) / End Term Dec 2024 — Q1(f)",
+          "question": "What is deep learning? How does it is related with machine learning?",
+          "body": "**Deep learning** is a branch of machine learning that uses artificial neural networks with many hidden layers to learn features directly from raw data (pixels, audio, text) through gradient-based optimisation.\n\n**Relation to machine learning:** deep learning is a **subset** of machine learning. Traditional ML (SVM, decision trees, logistic regression) usually depends on hand-crafted features followed by a shallow model. Deep learning replaces feature engineering with **automatic representation learning**: each layer learns a more abstract feature level, and the whole network is trained end-to-end by backpropagation and gradient descent. It is still ML in the same sense — training data, a loss function, optimisation and generalisation to unseen data — but needs more data and compute. It supports supervised, self-supervised and reinforcement learning settings.",
+          "keywords": "subset of ML, many-layer neural networks, automatic feature learning, end-to-end training, backpropagation, data/compute"
+        }
+      ]
+    },
+    {
+      "id": "ans-nn-perceptron",
+      "title": "Neural networks — definition, types, applications, perceptron",
+      "priority": 10,
+      "papers": ["End Term Dec 2024 (Q1g, 5)", "End Term Dec 2025–Jan 2026 (Q6, 12.5)"],
+      "versions": [
+        {
+          "marks": 12.5,
+          "label": "End Term Dec 2025–Jan 2026 — Q6",
+          "question": "Define a neural network. What are its types and applications? What is a perceptron? Discuss its structure and uses.",
+          "body": "#### Neural network\nAn artificial neural network (ANN) is a computational model of layered units: each unit computes a weighted sum of inputs plus bias and applies a non-linear activation, **a = φ(Σwᵢxᵢ + b)**. Layers compose these functions; weights are learned from data by backpropagation and gradient descent. It is loosely inspired by biological neurons but purely a mathematical optimisation model. Typical structure: **input layer → hidden layer(s) → output layer**.\n\n#### Types\n- **Feedforward / MLP:** dense layers for tabular, classification, regression.\n- **Convolutional (CNN):** local filters and pooling for images and vision tasks.\n- **Recurrent (RNN, LSTM, GRU):** hidden state over time for sequences, speech and NLP.\n- **Autoencoder:** encodes and reconstructs input for compression, denoising, anomaly detection.\n- **Generative adversarial network (GAN):** generator vs discriminator for image synthesis.\n- **Transformer:** self-attention for text and vision (BERT, GPT, ViT).\n- **Self-organising map / RBF / Hopfield:** clustering, function approximation, associative memory.\n\n#### Applications\nImage and face recognition, object detection, speech recognition, machine translation, sentiment analysis, recommender systems, fraud detection, medical diagnosis, forecasting, robotics and RL policies, game playing.\n\n#### Perceptron\nA **perceptron** is the simplest single-layer neural network: inputs x₁…xₙ with weights w, bias b, and an activation (step/sign):\n```\nz = Σᵢ wᵢxᵢ + b;  ŷ = φ(z)\nPerceptron learning rule: w ← w + η(y − ŷ)x,  b ← b + η(y − ŷ)\n```\n**Structure:** input vector → weighted sum → bias added → activation → single output. **Uses:** binary classification of linearly separable data (e.g. spam/not-spam from word counts), building block of MLPs. **Limitation:** cannot solve non-linearly separable problems such as XOR — a hidden layer (MLP) is required.",
+          "keywords": "weighted sum + activation, layers, types (MLP/CNN/RNN/GAN/Transformer), applications, perceptron rule, XOR limitation"
+        },
+        {
+          "marks": 5,
+          "label": "End Term Dec 2024 — Q1(g)",
+          "question": "List out the types of Neural Networks.",
+          "body": "- **Feedforward neural network / Multilayer Perceptron (MLP)** — dense layers for classification/regression.\n- **Convolutional Neural Network (CNN)** — convolution + pooling for images and grid data.\n- **Recurrent Neural Network (RNN)** and its gated variants **LSTM** and **GRU** — sequences, time series, speech, NLP.\n- **Autoencoder** — unsupervised compression, denoising, anomaly detection.\n- **Generative Adversarial Network (GAN)** — generator–discriminator pair for generating data.\n- **Transformer** — attention-based network for text/vision (also LLMs).\n- **Self-Organising Map (SOM)/Kohonen**, **Radial Basis Function (RBF)** and **Hopfield network** — clustering, function approximation, associative memory.\n\n(Each type differs in connectivity: feedforward vs recurrent; local vs full connectivity; supervised vs unsupervised training.)",
+          "keywords": "MLP, CNN, RNN/LSTM/GRU, autoencoder, GAN, transformers, SOM/RBF"
+        }
+      ]
+    },
+    {
+      "id": "ans-backprop",
+      "title": "Cost function, backpropagation and gradient descent",
+      "priority": null,
+      "papers": ["End Term Dec 2025–Jan 2026 (Q7, 12.5)"],
+      "versions": [
+        {
+          "marks": 12.5,
+          "label": "End Term Dec 2025–Jan 2026 — Q7",
+          "question": "Discuss cost function, backpropagation and gradient descent in neural networks. Provide suitable example.",
+          "body": "#### 1. Cost (loss) function\nThe cost function measures how far the network's prediction ŷ is from the target y. Training minimises the average loss over data.\n- **MSE (regression):** L = (1/N) Σ (yᵢ − ŷᵢ)²\n- **Binary cross-entropy:** L = −[y log ŷ + (1−y) log(1−ŷ)]\n- **Categorical cross-entropy:** L = −Σₖ yₖ log ŷₖ (with softmax output)\n\n#### 2. Gradient descent\nParameters θ (weights and biases) are updated opposite the gradient:\n```\nθ ← θ − η ∇θ L(θ)\n```\n- **Batch GD:** gradient over all data per step (stable, slow).\n- **SGD:** one sample per step (noisy, fast).\n- **Mini-batch SGD:** small batches (standard in practice); variants: momentum, RMSprop, Adam.\n- **Learning rate η:** too large → oscillation/divergence; too small → slow convergence.\n\n#### 3. Backpropagation\nBackprop computes gradients of the loss w.r.t. every weight using the chain rule, layer by layer from output to input.\n1. **Forward pass:** a^(l) = φ(z^(l)), z^(l) = W^(l)a^(l−1) + b^(l); compute loss L.\n2. **Output error:** δ^(L) = ∇_a L ⊙ φ′(z^(L)).\n3. **Error back through hidden layers:** δ^(l) = ( (W^(l+1))ᵀ δ^(l+1) ) ⊙ φ′(z^(l)).\n4. **Parameter gradients:** ∂L/∂W^(l) = δ^(l) (a^(l−1))ᵀ, ∂L/∂b^(l) = δ^(l).\n5. Repeat for every batch; update with the optimiser until the loss converges.\n\n#### Example\nOne linear neuron ŷ = wx + b with L = ½(y − ŷ)²: ∂L/∂w = (ŷ − y)x, ∂L/∂b = (ŷ − y), so w ← w − η(ŷ − y)x and b ← b − η(ŷ − y). For a 2-layer MLP on digits: forward pass → cross-entropy → backpropagate δ₂, δ₁ → update W₂, W₁ repeatedly; loss falls over epochs.\n\n**Note:** backpropagation is not an optimiser — it computes gradients; gradient descent/Adam performs the update. Sigmoid saturation causes vanishing gradients; ReLU, batch norm and residual connections mitigate it.",
+          "keywords": "MSE/cross-entropy, learning rate, batch vs stochastic, chain rule, delta equations, weight gradients, example"
+        }
+      ]
+    },
+    {
+      "id": "ans-activations",
+      "title": "Activation functions — sigmoid, tanh, ReLU",
+      "priority": null,
+      "papers": ["End Term Dec 2025–Jan 2026 (Q1g, 5)"],
+      "versions": [
+        {
+          "marks": 5,
+          "label": "End Term Dec 2025–Jan 2026 — Q1(g)",
+          "question": "Describe the working of the sigmoid, tanh, and ReLU activation functions.",
+          "body": "Activation functions add the non-linearity a neural network needs; without them stacked layers collapse to one linear map.\n\n**Sigmoid** — σ(z) = 1/(1+e^(−z)); output range (0, 1), derivative σ(1−σ). Squashes any input into a probability-like value; good for binary output layers. Weakness: not zero-centred and saturates for |z| large, where the derivative ≈ 0, so gradients vanish in deep hidden layers.\n\n**Tanh** — tanh(z) = (e^z − e^(−z))/(e^z + e^(−z)); output range (−1, 1), derivative 1 − tanh². Zero-centred (better than sigmoid for optimisation), still saturating at large |z|. Common in RNN/LSTM gates.\n\n**ReLU** — max(0, z); output range [0, ∞), derivative 1 for z > 0 and 0 for z < 0. Cheap, does not saturate on the positive side, and gives sparse activations — it trains deep nets fastest and is the default in hidden layers (especially CNNs). Weakness: negative inputs have zero gradient, so units can 'die' (fix with Leaky ReLU, ELU or parametric ReLU).\n\n**Rule of thumb:** ReLU in hidden layers; sigmoid for binary output; softmax for multiclass output; tanh when a centred bounded activation is needed (e.g. gates).",
+          "keywords": "non-linearity, formulas, ranges, derivatives, saturation/vanishing gradient, zero-centred, dying ReLU, where to use"
+        }
+      ]
+    },
+    {
+      "id": "ans-cnn",
+      "title": "Convolutional Neural Networks (CNN) and real-time applications",
+      "priority": 5,
+      "papers": ["End Term Dec 2024 (Q7, 12.5)"],
+      "versions": [
+        {
+          "marks": 12.5,
+          "label": "End Term Dec 2024 — Q7",
+          "question": "Illustrate about the Convolutional Neural Network and its application in real-time.",
+          "body": "#### Why CNN for images\nA fully connected layer over a 224×224×3 image would learn about 150,000 weights **per neuron**. Images have spatial structure — nearby pixels are correlated and a pattern can appear anywhere. A CNN exploits **local receptive fields** and **weight sharing** to cut parameters and build translation-aware features.\n\n#### Layers\n- **Convolution layer:** K×K kernels slide over the input; each produces a feature map. Output size per side = ((W − K + 2P)/S) + 1; parameters = (K·K·C_in + 1)·C_out. Stride S controls spacing; padding P preserves borders.\n- **Activation (ReLU):** non-linearity after convolution.\n- **Pooling:** max or average over 2×2 windows; reduces spatial resolution, computation and gives small shift invariance; **no learned parameters**.\n- **Flatten:** unrolls the (H, W, C) maps into a 1-D vector.\n- **Fully connected (dense) layers:** classifier head, followed by **softmax** for class probabilities.\n- **Regularisation:** dropout, batch normalisation.\n\n#### Architecture diagram\n```\nInput 32×32×3\n  → Conv 8×(3×3) + ReLU   → 30×30×8\n  → MaxPool 2×2           → 15×15×8\n  → Conv 16×(3×3) + ReLU  → 13×13×16\n  → MaxPool 2×2           → 6×6×16\n  → Flatten (576) → Dense 128 → Dense 10 (softmax)\n```\nFeature hierarchy: edges in early filters → textures and motifs → object parts → whole objects in deeper layers.\n\n#### Real-time applications\n- **Face recognition / unlock** on phones (lightweight MobileNet/quantised models).\n- **Object detection** for autonomous vehicles and surveillance: YOLO/SSD (single-shot) run at real-time frame rates; two-stage detectors (Faster R-CNN) are more accurate but slower.\n- **Traffic-sign and pedestrian detection**, ADAS.\n- **Medical imaging** (tumour/lesion detection), **OCR** on mobile cameras.\n- **Gesture and action recognition**, video analytics.\n\nReal-time constraints motivate depthwise separable convolutions, pruning, quantisation and edge hardware (GPU/NPU/TPU) so inference fits within tens of milliseconds per frame.",
+          "keywords": "local receptive fields, weight sharing, conv/pool/flatten/dense, output-size formula, YOLO/MobileNet, real-time deployment"
+        }
+      ]
+    },
+    {
+      "id": "ans-lstm",
+      "title": "Long Short-Term Memory (LSTM)",
+      "priority": null,
+      "papers": ["End Term Dec 2025–Jan 2026 (Q1e, 5)"],
+      "versions": [
+        {
+          "marks": 5,
+          "label": "End Term Dec 2025–Jan 2026 — Q1(e)",
+          "question": "What is Long Short-Term Memory (LSTM)? Why is it used?",
+          "body": "LSTM (Hochreiter & Schmidhuber, 1997) is a gated recurrent neural network for sequences. Like an RNN it keeps a hidden state, but it adds a **cell state cₜ** and **three gates** that control information flow:\n\n- **Forget gate** fₜ = σ(W_f xₜ + U_f hₜ₋₁ + b_f): how much of the old cell state to keep.\n- **Input gate** iₜ and candidate c̃ₜ = tanh(W_c xₜ + U_c hₜ₋₁ + b_c): what new information to store.\n- **Output gate** oₜ: what to expose as the hidden state.\n- **Cell update:** cₜ = fₜ ⊙ cₜ₋₁ + iₜ ⊙ c̃ₜ; hidden state hₜ = oₜ ⊙ tanh(cₜ).\n\n**Why it is used:** plain RNNs multiply the same weights and derivatives at every step, so gradients vanish or explode over long sequences and the network forgets earlier inputs. The cell state plus gates create an additive 'highway' for gradient flow — the network can remember information for hundreds of steps and selectively forget it. That makes LSTM effective for long-range dependencies in machine translation, speech recognition, sentiment analysis, handwriting recognition and video-to-text. GRU is a lighter alternative with two gates.",
+          "keywords": "cell state, forget/input/output gates, gating equations, vanishing gradient, long-range dependencies, sequence tasks, GRU alternative"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "unit": 2,
+  "title": "Policy Optimization, Model-Based RL & Recent Advances",
+  "syllabus_ref": "UNIT-II: Policy Optimization (policy-based methods, vanilla policy gradient, REINFORCE and stochastic policy search, actor-critic methods A2C/A3C, advanced policy gradient PPO/TRPO/DDPG, model-based RL) and Recent Advances and Applications (meta-learning, multi-agent RL, POMDP, applying RL to real-world problems).",
+  "topics": [
+    {
+      "id": "u2-t1",
+      "title": "Policy-based RL, policy gradients and REINFORCE",
+      "notes": {
+        "definition": "Policy-based methods learn a parameterised policy π_θ(a|s) directly and update θ by gradient ascent on the expected return J(θ); value-based methods first learn V/Q and act greedily.",
+        "simple": "Instead of learning values and deriving a policy, parameterise the policy (softmax over action scores, or a Gaussian mean and std for continuous actions) and nudge θ so high-return actions become more likely. The policy gradient theorem gives ∇θJ = E[∇θ log πθ(a|s) · Q(s,a)]; REINFORCE uses the Monte Carlo return Gₜ instead of Q.",
+        "example": "Cart-pole: run one episode with current θ, compute returns-to-go Gₜ, update θ ← θ + α Σₜ ∇θ log πθ(aₜ|sₜ) Gₜ, repeat for many episodes.",
+        "formula": "J(θ) = E_πθ[G];  ∇θJ(θ) = E[ Σₜ ∇θ log πθ(aₜ|sₜ) Gₜ ]\nREINFORCE update: θ ← θ + α ∇θ log πθ(aₜ|sₜ) Gₜ\nSoftmax: πθ(a|s) = exp(h(s,a;θ)) / Σ_b exp(h(s,b;θ))",
+        "confusion": "Policy gradients handle continuous actions and stochastic policies naturally but have high variance — which motivates baselines and actor-critic. REINFORCE is Monte Carlo and on-policy, so it needs complete episodes."
+      },
+      "mcqs": [
+        {
+          "id": "u2m1",
+          "q": "Which statement best describes policy-based RL?",
+          "options": [
+            "It learns a parameterised policy π(a|s; θ) directly by gradient ascent on expected return",
+            "It learns Q(s,a) first and acts greedily",
+            "It requires a known environment model",
+            "It works only for discrete action spaces"
+          ],
+          "answer": 0,
+          "explanation": "Policy-based methods optimise the policy parameters θ directly (e.g. REINFORCE, PPO). Value-based methods learn Q/V first and derive a greedy policy. Neither needs a known model, and policy gradients can handle continuous actions.",
+          "source": "pyq", "year": "Mid Term Oct 2026", "confidence": "verified"
+        },
+        {
+          "id": "u2m2",
+          "q": "What is a key advantage of policy-based methods over value-based methods?",
+          "options": [
+            "They can learn stochastic policies and handle continuous action spaces directly",
+            "They always have lower variance",
+            "They need no parameter updates",
+            "They avoid exploration"
+          ],
+          "answer": 0,
+          "explanation": "Policy gradients output an action distribution (or Gaussian parameters), so continuous actions and stochastic optimal policies are natural. Their weakness is higher variance; value-based methods need discretisation for continuous actions.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        },
+        {
+          "id": "u2m3",
+          "q": "The REINFORCE update rule is:",
+          "options": [
+            "θ ← θ + α ∇θ log πθ(a|s) · Gₜ",
+            "θ ← θ + α ∇θ Q(s,a)",
+            "θ ← θ + α ∇θ (r + γ max Q(s′))",
+            "θ ← θ + α ∇θ cross-entropy(labels, predictions)"
+          ],
+          "answer": 0,
+          "explanation": "REINFORCE is the Monte Carlo policy gradient: log-probability of the taken action is multiplied by the actual return Gₜ, so actions that led to high return become more probable. It needs complete episodes because Gₜ must be known.",
+          "source": "pyq", "year": "Mid Term Oct 2026", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u2-t2",
+      "title": "Actor-Critic methods: A2C and A3C",
+      "notes": {
+        "definition": "Actor-critic combines a policy (the actor π_θ) with a value function (the critic V_w or Q_w) that supplies a low-variance estimate for updating the actor.",
+        "simple": "The actor chooses actions; the critic judges them (TD error or advantage) and the actor moves θ in a direction that makes good actions more likely. The critic replaces the noisy Monte Carlo return with a bootstrapped estimate.",
+        "example": "One-step advantage actor-critic: δ = r + γV(s′) − V(s); actor loss = −log π(a|s)·δ + entropy bonus; critic loss = (r + γV(s′) − V(s))².",
+        "formula": "δₜ = rₜ₊₁ + γ V_w(sₜ₊₁) − V_w(sₜ)   (TD error / advantage estimate)\nActor:  θ ← θ + α_θ δₜ ∇θ log πθ(aₜ|sₜ)\nCritic: w ← w + α_w δₜ ∇_w V_w(sₜ)",
+        "confusion": "A2C = Advantage Actor-Critic (synchronous: one or vectorised environments). A3C = Asynchronous Advantage Actor-Critic (many parallel workers sending gradients to a shared global network, no replay). The critic learns values, not environment dynamics, so actor-critic is not model-based."
+      },
+      "mcqs": [
+        {
+          "id": "u2m4",
+          "q": "In actor-critic methods, the critic's role is to:",
+          "options": [
+            "Supply a value/advantage estimate that reduces the variance of the policy-gradient update",
+            "Choose the action deterministically",
+            "Store the experience replay buffer",
+            "Apply the convolutional filter"
+          ],
+          "answer": 0,
+          "explanation": "The critic estimates V(s) (or Q), giving an advantage A(s,a) ≈ Q(s,a) − V(s) or the TD error. Multiplying the log-policy gradient by this lower-variance signal reduces variance compared with the raw return.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        },
+        {
+          "id": "u2m5",
+          "q": "The main difference between A2C and A3C is:",
+          "options": [
+            "A3C uses multiple asynchronous workers that push gradients to a shared network; A2C is synchronous",
+            "A3C has no critic",
+            "A2C uses experience replay",
+            "A3C works only for continuous actions"
+          ],
+          "answer": 0,
+          "explanation": "In A3C each worker actor-learner copies the global network, collects its own experience and asynchronously updates the shared parameters (Hogwild style). A2C waits for all workers' steps and averages the gradient synchronously, which is simpler and often faster on GPUs.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u2-t3",
+      "title": "Advanced policy gradients: TRPO, PPO and DDPG",
+      "notes": {
+        "definition": "Advanced policy-gradient methods improve stability and sample efficiency: TRPO and PPO constrain the size of each policy update; DDPG extends actor-critic to continuous actions off-policy.",
+        "simple": "TRPO maximises a surrogate objective subject to a KL-divergence trust region between the old and new policy. PPO simplifies this with a clipped probability ratio. DDPG uses a deterministic actor with a Q-critic, a replay buffer and soft target updates.",
+        "example": "PPO: ratio rₜ(θ) = πθ(aₜ|sₜ)/π_old(aₜ|sₜ); objective = min(rₜ·Āₜ, clip(rₜ, 1−ε, 1+ε)·Āₜ); the clip removes the incentive to move the ratio far from 1.",
+        "formula": "PPO-Clip: L(θ) = E[ min( rₜ(θ)·Āₜ, clip(rₜ(θ), 1−ε, 1+ε)·Āₜ ) ]\nTRPO: max L_surrogate  s.t.  E[ KL(π_old ‖ πθ) ] ≤ δ\nDDPG: y = r + γ Q_target(s′, μ_target(s′));  target weights ← τ·new + (1−τ)·old",
+        "confusion": "The clipped quantity is the ratio of new-to-old action probabilities, not the reward. TRPO is harder to implement (constrained optimisation with conjugate gradients); PPO is the practical default. DDPG is deterministic and off-policy, so exploration noise must be added."
+      },
+      "mcqs": [
+        {
+          "id": "u2m6",
+          "q": "PPO limits the size of policy updates mainly by:",
+          "options": [
+            "Clipping the probability ratio rₜ(θ) to [1 − ε, 1 + ε] in the surrogate objective",
+            "Reducing the learning rate to zero",
+            "Removing the critic",
+            "Making the policy deterministic"
+          ],
+          "answer": 0,
+          "explanation": "PPO's clipped surrogate takes the minimum of the clipped and unclipped ratio times the advantage, so moving the ratio beyond 1 ± ε gives no further gain. This keeps updates near the old policy, like a trust region.",
+          "source": "generated", "confidence": "verified"
+        },
+        {
+          "id": "u2m7",
+          "q": "TRPO constrains each policy update using:",
+          "options": [
+            "A KL-divergence trust region between the old and new policy",
+            "A replay buffer",
+            "A target network",
+            "Batch normalisation"
+          ],
+          "answer": 0,
+          "explanation": "TRPO maximises the surrogate objective subject to E[KL(π_old ‖ π_θ)] ≤ δ. The KL constraint keeps the new policy close enough that the surrogate remains a good estimate of the true objective.",
+          "source": "generated", "confidence": "verified"
+        },
+        {
+          "id": "u2m8",
+          "q": "DDPG is best described as:",
+          "options": [
+            "An off-policy actor-critic for continuous actions using a deterministic policy and target networks",
+            "An on-policy Monte Carlo method for discrete actions",
+            "A model-based planning algorithm",
+            "A multi-agent algorithm"
+          ],
+          "answer": 0,
+          "explanation": "DDPG (Deep Deterministic Policy Gradient) learns μ_θ(s) → continuous action and Q_w(s,a), with a replay buffer and soft target networks (Polyak averaging). Exploration is added as noise to the deterministic action.",
+          "source": "generated", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u2-t4",
+      "title": "Model-based RL vs model-free RL",
+      "notes": {
+        "definition": "Model-free RL learns values or policies directly from experience. Model-based RL learns (or is given) a model of the environment's dynamics P(s′|s,a) and rewards, and uses it for planning or simulated rollouts.",
+        "simple": "Model-free: try actions, update Q by TD. Model-based: learn how the world behaves, then plan with the model (value iteration, MCTS) or imagine trajectories to train a policy. An accurate model needs fewer real samples, but model errors can compound.",
+        "example": "Dyna-Q: take a real step, do a direct Q-learning update, learn the transition model, then run n simulated updates from the model. AlphaZero plans with MCTS using the known game rules.",
+        "formula": "Dyna loop: real step → direct RL update → model update p̂(s′,r|s,a) → n simulated backups\nPlanning: V(s) ← max_a Σ p̂(s′,r|s,a)[ r̂ + γ V(s′) ]",
+        "confusion": "Model-free does not mean 'no neural network', and model-based does not mean 'neural network'; the distinction is whether a model of dynamics is used. TD(0) is model-free even though it bootstraps from the next state."
+      },
+      "mcqs": [
+        {
+          "id": "u2m9",
+          "q": "Model-based RL differs from model-free RL because it:",
+          "options": [
+            "Learns or is given a model of the environment's dynamics and uses it for planning or simulated experience",
+            "Does not use rewards",
+            "Cannot use neural networks",
+            "Always requires offline data"
+          ],
+          "answer": 0,
+          "explanation": "Model-based methods maintain p̂(s′|s,a) (learned or known) and use it to plan or generate imagined transitions; model-free methods update values/policies straight from real experience (Q-learning, REINFORCE, PPO).",
+          "source": "pyq", "year": "End Term Dec 2024", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u2-t5",
+      "title": "Meta-learning",
+      "notes": {
+        "definition": "Meta-learning ('learning to learn') trains a learner across a distribution of related tasks so it can adapt to a new task quickly from few samples.",
+        "simple": "Instead of fitting one task, learn the learning process: a good initialisation, an update rule or a fast adaptation procedure. In RL this gives fast adaptation to new environments or reward functions.",
+        "example": "MAML: meta-learn θ such that one or a few gradient steps on a new task produce a good policy. RL²: an RNN consumes transitions and learns the update rule implicitly.",
+        "formula": "Meta-objective (MAML): min_θ Σ_{τᵢ∼P(T)} L_τᵢ( θ − α ∇θ L_τᵢ(θ) )\nAdaptation: θ′ᵢ = θ − α ∇θ L_τᵢ(θ)",
+        "confusion": "Meta-learning is not simply joint multi-task training: evaluation is on new tasks drawn from the task distribution. It is not 'learning metadata'. Transfer learning reuses one pretrained model; meta-learning explicitly optimises for fast adaptation."
+      },
+      "mcqs": [
+        {
+          "id": "u2m10",
+          "q": "Meta-learning is best described as:",
+          "options": [
+            "Learning across a distribution of tasks so that a new task is solved with few samples",
+            "Learning one fixed task very slowly",
+            "Multi-agent competition",
+            "Pruning the network to reduce size"
+          ],
+          "answer": 0,
+          "explanation": "The meta-learner is trained on many related tasks and is evaluated on unseen tasks from the same distribution; the objective is fast adaptation (few gradient steps or few samples), not performance on one fixed task.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u2-t6",
+      "title": "Multi-Agent Reinforcement Learning (MARL)",
+      "notes": {
+        "definition": "MARL is RL with multiple agents that interact in a shared environment — cooperative, competitive or mixed — where each agent's transitions and rewards depend on the others' actions.",
+        "simple": "From one agent's viewpoint the environment is non-stationary because the other agents keep changing their policies. Key problems: credit assignment, partial observability, coordination and communication.",
+        "example": "Cooperative: two robots carrying a table; competitive: AlphaStar (StarCraft), OpenAI Five (Dota 2); mixed: traffic signal control at intersections.",
+        "formula": "CTDE (centralised training, decentralised execution): critic sees joint state/actions; actor sees only local observation\nQMIX: Q_tot(s, a⃗) = f(Q₁(s,a₁), …, Qₙ(s,aₙ)), monotonic in each Qᵢ",
+        "confusion": "Independent Q-learning (each agent treats others as environment) is simplest but ignores non-stationarity. CTDE is only for training; at execution agents act on local observations. MARL is not one agent running many tasks."
+      },
+      "mcqs": [
+        {
+          "id": "u2m11",
+          "q": "Which challenge is specific to multi-agent RL and does not arise in single-agent RL?",
+          "options": [
+            "Non-stationarity, because other agents are also learning and changing the environment for each agent",
+            "The absence of rewards",
+            "The inability to use Q-learning",
+            "The need for labelled training data"
+          ],
+          "answer": 0,
+          "explanation": "When several agents learn simultaneously, each agent's environment shifts as the others update their policies, so stability guarantees from single-agent RL break down. Credit assignment and coordination problems follow from this.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u2-t7",
+      "title": "POMDP and real-world RL applications",
+      "notes": {
+        "definition": "A POMDP is an MDP where the agent observes only o ~ O(o|s,a) instead of the full state; the optimal policy depends on a belief b(s) over states. Real-world RL applies these ideas to robotics, recommenders, energy, healthcare and more.",
+        "simple": "When the state is hidden, keep a belief distribution and update it with Bayes as observations arrive. Real-world RL adds sample cost, safety constraints, partial observability, reward design, distribution shift and the sim-to-real gap.",
+        "example": "Recommender: pick item, observe click (reward), hidden user interest state. Robotics: legged locomotion trained in simulation then transferred. Energy: DeepMind's data-centre cooling controller cut cooling energy by about 40%.",
+        "formula": "Belief update: b′(s′) ∝ O(o′|s′,a) Σ_s b(s) P(s′|s,a)\nBelief-MDP value: V*(b) = max_a [ r(b,a) + γ Σ_o Pr(o|b,a) V*(b′) ]",
+        "confusion": "POMDP does not mean partially observed rewards — the reward is still defined on the underlying state. In practice the observation is often treated as the state (an MDP approximation), or an RNN policy keeps implicit memory."
+      },
+      "mcqs": [
+        {
+          "id": "u2m12",
+          "q": "In a POMDP, because the agent cannot observe the full state, it maintains:",
+          "options": [
+            "A belief distribution over states and updates it from observations",
+            "Only a Q-table",
+            "A list of rewards only",
+            "An entropy target"
+          ],
+          "answer": 0,
+          "explanation": "The agent's information state is a probability distribution b(s) over hidden states. After acting and receiving observation o′, it updates b via Bayes' rule (the belief update), and the optimal action depends on the belief rather than the true state.",
+          "source": "generated", "confidence": "verified"
+        }
+      ]
+    }
+  ],
+  "descriptive": [
+    {
+      "id": "u2d1",
+      "q": "State and explain the various policy based methods used in RL.",
+      "marks": 12.5,
+      "source": "pyq",
+      "year": "End Term Dec 2024",
+      "qno": "Q4",
+      "outline": [
+        "Policy-based vs value-based: learn π_θ(a|s) directly by optimising J(θ) instead of learning Q and acting greedily; pros — stochastic policies, continuous actions; cons — high variance, local optima.",
+        "Policy gradient theorem: ∇θJ(θ) = E[∇θ log πθ(a|s) Q^π(s,a)]; the log-derivative (score) trick.",
+        "REINFORCE (vanilla policy gradient): Monte Carlo return Gₜ replaces Q; θ ← θ + α ∇θ log πθ(aₜ|sₜ) Gₜ; unbiased but high variance; baseline subtraction reduces variance.",
+        "Actor-critic: actor π_θ (policy) + critic V_w/Q_w; advantage A(s,a) = Q(s,a) − V(s) or TD error δ = r + γV(s′) − V(s); A2C (synchronous) and A3C (asynchronous workers, shared parameters).",
+        "Advanced: TRPO (KL trust region), PPO (clipped ratio), DDPG (deterministic actor, Q-critic, replay, soft target updates for continuous actions).",
+        "Deterministic policy gradient (DPG/DDPG) vs stochastic policy gradient; example: cart-pole / robotic arm reaching.",
+        "Conclude: choose policy-based when the action space is continuous or a stochastic policy is needed; actor-critic/PPO in practice."
+      ],
+      "marking_guide": "12.5 marks: concepts 3 · REINFORCE 2.5 · actor-critic 2.5 · advanced methods 2.5 · pros/cons + example 2."
+    },
+    {
+      "id": "u2d2",
+      "q": "Explain the concept of Actor-Critic methods in reinforcement learning. Differentiate between A2C (Advantage Actor-Critic) and A3C (Asynchronous Advantage Actor-Critic).",
+      "marks": 12.5,
+      "source": "pyq",
+      "year": "End Term Dec 2025–Jan 2026",
+      "qno": "Q4",
+      "outline": [
+        "Limitation that motivates it: REINFORCE uses the full Monte Carlo return — unbiased but very high variance, episodic only.",
+        "Actor-critic architecture: actor = parameterised policy π_θ(a|s); critic = value function V_w(s)/Q_w(s,a) learned by TD; actor updated using the critic's estimate (bias-variance trade-off).",
+        "Advantage function A(s,a) = Q(s,a) − V(s); TD error δ = r + γV(s′) − V(s) is an unbiased-ish estimate of advantage; policy loss = −log πθ(a|s)·δ + entropy bonus; critic loss = δ².",
+        "A2C: synchronous; parallel/vectorised environments collect n steps, compute returns/GAE, average gradients, one update of the shared network.",
+        "A3C: multiple asynchronous workers with copies of the global network run environments in parallel; each computes gradients and adds them to the shared parameters asynchronously (no replay buffer); a global shared optimizer; lock-free updates (Hogwild).",
+        "Differences: sync vs async; A2C is simpler, GPU-friendly and usually equally good; A3C tolerates stale gradients but needs more workers; both are on-policy; shared vs per-worker networks.",
+        "Diagram: actor → action; environment → reward/next state; critic → value + advantage signal to actor."
+      ],
+      "marking_guide": "12.5 marks: concept 4 · formulas/advantage 2.5 · A2C 2 · A3C 2 · differentiation 2."
+    },
+    {
+      "id": "u2d3",
+      "q": "Define meta-learning. How is it applied in reinforcement learning? What is Multi-Agent Reinforcement Learning (MARL)? Provide examples of its applications.",
+      "marks": 12.5,
+      "source": "pyq",
+      "year": "End Term Dec 2025–Jan 2026",
+      "qno": "Q5",
+      "outline": [
+        "Meta-learning definition: learning to learn — training a meta-learner over a distribution of tasks so that new tasks are learned quickly with few samples/gradient steps.",
+        "Approaches: MAML (learn an initialisation θ such that a few gradient steps solve a new task), RL²/recurrent meta-learners (RNN that learns an update rule), update-rule learning, meta-RL with context (memory-based adaptation).",
+        "Meta-RL application: robots adapting to new terrains or damaged legs, bandits, fast adaptation to new reward functions; objective over tasks: E_{τ∼P(T)}[L_τ(adapt(θ, D_τ))].",
+        "MARL definition: several agents interact in a shared environment (cooperative, competitive, mixed); each agent's reward depends on joint actions.",
+        "Key issues: non-stationarity, credit assignment, partial observability, coordination/communication, scalability.",
+        "Methods: independent Q-learning, MADDPG (centralised critic, decentralised actors), QMIX (monotone value factorisation), self-play for competitive games.",
+        "Examples: AlphaStar (StarCraft II), OpenAI Five (Dota 2), AlphaGo Zero self-play, cooperative robot/swarm control, traffic signal control, air-traffic conflict resolution, multiplayer games."
+      ],
+      "marking_guide": "12.5 marks: meta-learning definition 2 · RL application/algorithm 3 · MARL definition + issues 3 · applications/examples 3 · structure 1.5."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "subject": "RL-DL",
+  "source_note": "Verbatim transcriptions from the three papers in pyq/. Years are as printed on the paper. Marks are per the printed mark annotations.",
+  "papers": [
+    {
+      "id": "mid-2026",
+      "exam": "Mid Term Examination",
+      "cycle": "October 2026",
+      "semester": "VII",
+      "paper_code": "ML-409T",
+      "subject": "Reinforcement Learning and Deep Learning",
+      "time": "1 1/2 Hrs.",
+      "max_marks": 30,
+      "note": "Attempt Q. No. 1, which is compulsory, and any two more questions from the remaining questions.",
+      "file": "pyq/PYQ rl-dl.jpeg",
+      "questions": [
+        {"qno": "1.a", "text": "Define Reinforcement Learning. Explain any two important elements of an RL framework.", "marks": 2.5, "co": "CO1", "unit": 1},
+        {"qno": "1.b", "text": "Differentiate between exploration and exploitation with a suitable example.", "marks": 2.5, "co": "CO1", "unit": 1},
+        {"qno": "1.c", "text": "What is Meta-Learning? How can it be useful in Reinforcement Learning?", "marks": 2.5, "co": "CO2", "unit": 2},
+        {"qno": "1.d", "text": "What are policy-based methods in Reinforcement Learning? How are they different from value-based methods?", "marks": 2.5, "co": "CO2", "unit": 2},
+        {"qno": "2.a", "text": "Explain Policy, Value Function and Action-Value Function in Reinforcement Learning. Also write the Bellman equation for the value function.", "marks": 5, "co": "CO1", "unit": 1},
+        {"qno": "2.b", "text": "What is a Markov Decision Process (MDP)? Explain its components and formulate an RL problem using the MDP framework with a suitable example.", "marks": 5, "co": "CO1", "unit": 1},
+        {"qno": "3.a", "text": "Explain the REINFORCE algorithm and its role in policy optimization.", "marks": 5, "co": "CO2", "unit": 2},
+        {"qno": "3.b", "text": "Explain the working of a Deep Q-Network (DQN). Discuss the role of experience replay and target networks.", "marks": 5, "co": "CO1", "unit": 1},
+        {"qno": "4.a", "text": "What is Model-Based Reinforcement Learning? Explain its basic approach and how it differs from Model-Free RL.", "marks": 5, "co": "CO2", "unit": 2},
+        {"qno": "4.b", "text": "Discuss the application of Reinforcement Learning to real-world problems. Explain any two applications along with their challenges.", "marks": 5, "co": "CO2", "unit": 2}
+      ]
+    },
+    {
+      "id": "end-2025-26",
+      "exam": "End Term Examination",
+      "cycle": "December 2025 - January 2026",
+      "semester": "Seventh Semester [B.Tech]",
+      "paper_code": "ML-409T",
+      "subject": "Reinforcement Learning and Deep Learning",
+      "time": "3 Hours",
+      "max_marks": 75,
+      "note": "Attempt five questions in all including Q.No.1 which is compulsory. Select one question from each unit.",
+      "file": "pyq/PYQ RL_DL 2.jpeg",
+      "printed_oddities": ["Q1(f) is printed as 'How does it is related with machine learning?' - kept verbatim."],
+      "questions": [
+        {"qno": "1.a", "text": "Explain the various terms used in Reinforcement Learning.", "marks": 5, "unit": 1},
+        {"qno": "1.b", "text": "Describe the RL framework with the help of an example.", "marks": 5, "unit": 1},
+        {"qno": "1.c", "text": "What is policy optimization in reinforcement learning? How is it different from value-based methods?", "marks": 5, "unit": 2},
+        {"qno": "1.d", "text": "What is model-based reinforcement learning? How does it differ from model-free RL?", "marks": 5, "unit": 2},
+        {"qno": "1.e", "text": "What is Long Short-Term Memory (LSTM)? Why is it used?", "marks": 5, "unit": 3},
+        {"qno": "1.f", "text": "What is deep learning? How does it is related with machine learning?", "marks": 5, "unit": 3},
+        {"qno": "1.g", "text": "Describe the working of the sigmoid, tanh, and ReLU activation functions.", "marks": 5, "unit": 3},
+        {"qno": "1.h", "text": "Differentiate between Continuous Skip-Gram Model and Continuous Bag-of-Words (CBOW) model.", "marks": 5, "unit": 4},
+        {"qno": "2", "text": "Derive and explain the Bellman equations for value functions. Why are Bellman equations important in solving RL problems?", "marks": 12.5, "unit": 1},
+        {"qno": "3.a", "text": "Discuss the advantages of using TensorFlow/Keras in building RL models.", "marks": 6, "unit": 1},
+        {"qno": "3.b", "text": "Differentiate between Monte Carlo and Temporal-Difference (TD) methods.", "marks": 6.5, "unit": 1},
+        {"qno": "4", "text": "Explain the concept of Actor-Critic methods in reinforcement learning. Differentiate between A2C (Advantage Actor-Critic) and A3C (Asynchronous Advantage Actor-Critic).", "marks": 12.5, "unit": 2},
+        {"qno": "5", "text": "Define meta-learning. How is it applied in reinforcement learning? What is Multi-Agent Reinforcement Learning (MARL)? Provide examples of its applications.", "marks": 12.5, "unit": 2},
+        {"qno": "6", "text": "Define a neural network. What are its types and applications? What is a perceptron? Discuss its structure and uses.", "marks": 12.5, "unit": 3},
+        {"qno": "7", "text": "Discuss cost function, backpropagation and gradient descent in neural networks. Provide suitable example.", "marks": 12.5, "unit": 3},
+        {"qno": "8", "text": "What is Natural Language Processing (NLP)? Explain its importance in AI. Discuss various applications of NLP.", "marks": 12.5, "unit": 4},
+        {"qno": "9", "text": "Describe different methods of object detection in computer vision. Explain how Generative Adversarial Networks (GANs) are used for image generation.", "marks": 12.5, "unit": 4}
+      ]
+    },
+    {
+      "id": "end-2024",
+      "exam": "End Term Examination",
+      "cycle": "December 2024",
+      "semester": "VII",
+      "paper_code": "ML-409T",
+      "subject": "Reinforcement Learning and Deep Learning",
+      "time": "3 Hours",
+      "max_marks": 75,
+      "note": "Attempt five questions in all including Q.No.1 which is compulsory. Select one question from each unit.",
+      "file": "pyq/RLDL 2024 Endsem.pdf (scanned, no text layer; transcribed visually from a 140-dpi render)",
+      "printed_oddities": ["Q1(e) is printed as 'model-agent based learning' (kept verbatim)."],
+      "questions": [
+        {"qno": "1.a", "text": "What is Reinforcement Learning (RL)?", "marks": 5, "unit": 1},
+        {"qno": "1.b", "text": "What do you mean by Metadata?", "marks": 5, "unit": 1},
+        {"qno": "1.c", "text": "Explain the two required properties of Dynamic Programming.", "marks": 5, "unit": 1},
+        {"qno": "1.d", "text": "List out the requirements for Monte Carlo method.", "marks": 5, "unit": 1},
+        {"qno": "1.e", "text": "Differentiate between meta-learning and model-agent based learning used in RL.", "marks": 5, "unit": 2},
+        {"qno": "1.f", "text": "What is Deep learning?", "marks": 5, "unit": 3},
+        {"qno": "1.g", "text": "List out the types of Neural Networks.", "marks": 5, "unit": 3},
+        {"qno": "1.h", "text": "Define Vector Space Model.", "marks": 5, "unit": 4},
+        {"qno": "2", "text": "Discuss the features and elements of Reinforcement Learning.", "marks": 12.5, "unit": 1},
+        {"qno": "3", "text": "Illustrate about Markov Decision Process and RL Framework.", "marks": 12.5, "unit": 1},
+        {"qno": "4", "text": "State and explain the various policy based methods used in RL.", "marks": 12.5, "unit": 2},
+        {"qno": "5", "text": "Explain with an example the working of model-based RL approach.", "marks": 12.5, "unit": 2},
+        {"qno": "6", "text": "Discuss the working principle of deep learning with practical examples.", "marks": 12.5, "unit": 3},
+        {"qno": "7", "text": "Illustrate about the Convolutional Neural Network and its application in real-time.", "marks": 12.5, "unit": 3},
+        {"qno": "8", "text": "Explain with example how deep learning can be utilized in Natural Language Processing.", "marks": 12.5, "unit": 4},
+        {"qno": "9", "text": "Draw and explain the deep learning architecture for Computer Vision.", "marks": 12.5, "unit": 4}
+      ]
+    }
+  ]
+}

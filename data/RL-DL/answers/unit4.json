@@ -1,0 +1,95 @@
+{
+  "unit": 4,
+  "answers": [
+    {
+      "id": "ans-nlp",
+      "title": "NLP — definition, importance in AI, applications",
+      "priority": 6,
+      "papers": ["End Term Dec 2025–Jan 2026 (Q8, 12.5)"],
+      "versions": [
+        {
+          "marks": 12.5,
+          "label": "End Term Dec 2025–Jan 2026 — Q8",
+          "question": "What is Natural Language Processing (NLP)? Explain its importance in AI. Discuss various applications of NLP.",
+          "body": "#### Definition\n**Natural Language Processing (NLP)** is the branch of AI that enables computers to understand, interpret, process and generate human language — written text and speech. It sits at the intersection of linguistics, machine learning and computer science and bridges human communication and machine computation.\n\n#### Pipeline and levels\nText → tokenisation → normalisation (lowercase, stemming/lemmatisation, stop words) → representation (Bag-of-Words, TF-IDF, word embeddings, contextual embeddings) → model (classifier, RNN/LSTM, transformer) → output and evaluation. Levels of analysis: lexical/morphological, syntactic (parsing), semantic (meaning), discourse/pragmatic (context).\n\n#### Importance in AI\n- Language is the main interface between humans and machines: chat, search, voice assistants, translation.\n- Most of the world's information is unstructured text (reports, web, social media); NLP turns it into usable knowledge.\n- It is the foundation of **large language models/chatbots**, question answering and retrieval — the areas where modern AI is most visible.\n- It makes AI accessible: speech interfaces for the visually impaired, translation across languages, summarisation of long documents.\n- Challenges: ambiguity (lexical/syntactic), context and sarcasm, multilingual and low-resource languages, bias, privacy.\n\n#### Applications\n- **Machine translation:** Google Translate, English↔Hindi.\n- **Sentiment analysis:** classifying reviews/tweets as positive/negative.\n- **Text classification and spam filtering.**\n- **Named-entity recognition and information extraction:** people, organisations, dates from news.\n- **Question answering and chatbots:** BERT/GPT-based assistants.\n- **Text summarisation**, **speech recognition (ASR)**, **text-to-speech**, grammar/spell checking, search and recommendation.\n\n#### Deep-learning link\nWord2vec/GloVe embeddings, RNN/LSTM encoders, and attention-based transformers (BERT, GPT) pretrained on large corpora dominate modern NLP.",
+          "keywords": "definition, pipeline, levels, importance/interface + unstructured data, applications list, embeddings/transformers"
+        }
+      ]
+    },
+    {
+      "id": "ans-dl-nlp",
+      "title": "Deep learning applied to NLP (with example)",
+      "priority": 6,
+      "papers": ["End Term Dec 2024 (Q8, 12.5)"],
+      "versions": [
+        {
+          "marks": 12.5,
+          "label": "End Term Dec 2024 — Q8",
+          "question": "Explain with example how deep learning can be utilized in Natural Language Processing.",
+          "body": "#### How deep learning is used in NLP\nClassical NLP used hand-crafted features (n-grams, POS tags, TF-IDF) and shallow models. Deep learning replaces this with end-to-end representation learning:\n\n1. **Word/token embeddings:** words → dense vectors (word2vec skip-gram/CBOW, GloVe, or contextual embeddings from transformers); similar words end up close.\n2. **Sequence encoding:** RNN/LSTM/GRU read word vectors in order and capture context and long-range dependencies; alternatively self-attention in transformers processes all words in parallel.\n3. **Architecture patterns:**\n   - **Encoder-only (BERT):** bidirectional context for classification/NER.\n   - **Decoder-only (GPT):** next-word prediction for generation/chat.\n   - **Encoder–decoder (T5/BART):** translation, summarisation.\n   - Pretraining on large unlabelled corpora, then fine-tuning on the task — reduces need for labelled data.\n4. **Output layer:** softmax for classification or token-level label prediction; autoregressive softmax for generation.\n\n#### Worked example — sentiment analysis\nInput: 'The film was slow but the ending was great.'\n- Tokenise and embed words → sequence of vectors.\n- A fine-tuned BERT (or an LSTM with mean pooling) produces a sentence vector.\n- A dense layer plus sigmoid gives P(positive) ≈ 0.8.\n- Training: cross-entropy loss on labelled reviews, backpropagation through the network, Adam optimiser.\n\n#### Worked example — machine translation\nEncoder RNN/Transformer reads the English sentence into hidden states; decoder with attention generates the Hindi translation word by word; trained on sentence pairs by cross-entropy loss; evaluated with BLEU.\n\n#### Advantages\nNo manual feature engineering, distributed representations, transfer learning from pretraining, state-of-the-art accuracy on translation, QA, sentiment and summarisation.",
+          "keywords": "embeddings, RNN/LSTM, attention/transformers, encoder-decoder, pretraining + fine-tuning, BERT/GPT, example sentiment/translation"
+        }
+      ]
+    },
+    {
+      "id": "ans-vsm",
+      "title": "Vector Space Model",
+      "priority": null,
+      "papers": ["End Term Dec 2024 (Q1h, 5)"],
+      "versions": [
+        {
+          "marks": 5,
+          "label": "End Term Dec 2024 — Q1(h)",
+          "question": "Define Vector Space Model.",
+          "body": "The **Vector Space Model (VSM)** is a model for representing text documents and queries as vectors in a multi-dimensional space where each dimension is a vocabulary term. It is used in information retrieval, text search and text classification.\n\n**Representation:** a document d is a vector **d = (w₁, w₂, …, w_T)**, where w_t is the weight of term t — typically **tf-idf**: tf(t,d) = frequency of t in d; idf(t) = log(N/df(t)) counts how rare the term is across N documents. Stop words are often removed and vectors are sparse.\n\n**Similarity:** the relevance of a document to a query q is the **cosine similarity**\n```\ncos(q,d) = (q·d) / (‖q‖ ‖d‖)\n```\nwhich depends on the angle, not document length (1 = same direction, 0 = no shared terms).\n\n**Example:** query 'RL exam'; a document containing both terms frequently gets a high cosine score and ranks first.\n\n**Limitations:** bag-of-words ignores word order and context ('dog bites man' ≈ 'man bites dog'); no synonyms unless handled; sparse and high-dimensional. Word embeddings (word2vec/GloVe) extend the idea with dense semantic vectors.",
+          "keywords": "term dimensions, tf-idf weights, sparse vectors, cosine similarity, bag-of-words limitation"
+        }
+      ]
+    },
+    {
+      "id": "ans-skipgram-cbow",
+      "title": "Continuous Skip-Gram vs CBOW",
+      "priority": null,
+      "papers": ["End Term Dec 2025–Jan 2026 (Q1h, 5)"],
+      "versions": [
+        {
+          "marks": 5,
+          "label": "End Term Dec 2025–Jan 2026 — Q1(h)",
+          "question": "Differentiate between Continuous Skip-Gram Model and Continuous Bag-of-Words (CBOW) model.",
+          "body": "Both are **word2vec** architectures: shallow neural networks trained on a self-supervised prediction task over local context windows, producing dense word embeddings (typically 100–300 dimensions).\n\n**CBOW:** takes the surrounding context words of a window, averages their embeddings, and predicts the **centre (target) word**. Objective: (1/T) Σₜ log p(wₜ | wₜ₋ₘ…wₜ₋₁, wₜ₊₁…wₜ₊ₘ).\n\n**Skip-gram:** takes the **centre word** and predicts each of its **context words** in the window. Objective: (1/T) Σₜ Σ_{−m≤j≤m, j≠0} log p(wₜ₊ⱼ | wₜ).\n\n**Differences:**\n- **Direction:** CBOW context → target; Skip-gram target → context.\n- **Speed:** CBOW is faster (one prediction per window); Skip-gram is slower (one per centre–context pair).\n- **Data/rare words:** CBOW is smoother for frequent words and large data; Skip-gram gives better representations for **rare words** and small datasets, because each pair provides training signal.\n- **Example:** window 'The ___ sat on the mat' — CBOW predicts 'cat' from {The, sat, on, the}; Skip-gram takes 'cat' and predicts {The, sat, on, the}.\n- Both use softmax over the vocabulary (with negative sampling / hierarchical softmax for speed).\n\n**GloVe** is different again: it factorises a global word–word co-occurrence matrix.",
+          "keywords": "context→target vs target→context, averaging, speed, rare words, window, word2vec objectives"
+        }
+      ]
+    },
+    {
+      "id": "ans-object-detection-gan",
+      "title": "Object detection methods and GANs for image generation",
+      "priority": 5,
+      "papers": ["End Term Dec 2025–Jan 2026 (Q9, 12.5)"],
+      "versions": [
+        {
+          "marks": 12.5,
+          "label": "End Term Dec 2025–Jan 2026 — Q9",
+          "question": "Describe different methods of object detection in computer vision. Explain how Generative Adversarial Networks (GANs) are used for image generation.",
+          "body": "#### Object detection — task\nPredict **bounding boxes** with class labels and confidence scores for every object in an image. Unlike classification (one label per image) or segmentation (per-pixel label), detection answers *what* and *where*.\n\n#### Two-stage detectors (R-CNN family)\n- **R-CNN:** selective search proposes ~2,000 regions → CNN on each → SVM/regressor (slow, repeated CNN).\n- **Fast R-CNN:** run the CNN once over the image; **RoI pooling** gives a fixed-size feature per proposal; joint classification + box-regression head.\n- **Faster R-CNN:** adds a **Region Proposal Network (RPN)** sharing the conv features, removing selective search; more accurate, near real-time variants exist (Mask R-CNN adds masks).\n\n#### One-stage detectors\n- **YOLO:** a single CNN predicts, over a grid, box coordinates, confidence and class probabilities in one forward pass — real-time.\n- **SSD:** multi-scale default boxes over several feature-map resolutions.\n- **RetinaNet / FCOS:** anchor-free or focal-loss designs to handle class imbalance.\n\n#### Common components\nBackbone CNN (ResNet/VGG), anchors/proposals, **IoU** = overlap/(union) for matching boxes, confidence thresholding, **non-maximum suppression** to remove duplicate boxes, **mAP** to evaluate.\n\n#### GANs for image generation\nA **GAN** (Goodfellow et al., 2014) has:\n- **Generator G(z; θ_g):** maps a noise vector z to a synthetic image.\n- **Discriminator D(x; θ_d):** outputs the probability that x is real.\n\nTrained in a minimax game:\n```\nmin_G max_D  E_x[log D(x)] + E_z[log(1 − D(G(z)))]\n```\nD learns to separate real from fake; G learns to fool D (non-saturating loss −log D(G(z))). Training alternates D and G updates. At equilibrium G produces realistic images.\n\n**Uses and variants:** DCGAN (conv layers for stable images), conditional GAN (class-conditioned generation), StyleGAN (high-quality faces), Pix2Pix/CycleGAN (image-to-image translation, super-resolution), data augmentation, photo editing, medical synthetic images. **Challenges:** unstable training, mode collapse, evaluation with FID/inception score.",
+          "keywords": "two-stage R-CNN/Faster R-CNN, one-stage YOLO/SSD, IoU/NMS/mAP, generator/discriminator, minimax objective, DCGAN/StyleGAN/Pix2Pix"
+        }
+      ]
+    },
+    {
+      "id": "ans-cv-arch",
+      "title": "Deep learning architecture for computer vision",
+      "priority": 5,
+      "papers": ["End Term Dec 2024 (Q9, 12.5)"],
+      "versions": [
+        {
+          "marks": 12.5,
+          "label": "End Term Dec 2024 — Q9",
+          "question": "Draw and explain the deep learning architecture for Computer Vision.",
+          "body": "#### Overall architecture\n```\nInput image (H×W×C)\n   │\n[Backbone: Conv → BN → ReLU → Pool] × N   (feature extraction)\n   │  feature maps (small spatial × many channels)\n   ├─► Classification head: GlobalAvgPool → Flatten → Dense → Softmax\n   ├─► Detection head: proposals/anchors → box regression + class scores → NMS\n   ├─► Segmentation head: upsampling + skip connections → per-pixel classes\n   └─► Captioning head: CNN encoder → LSTM/attention decoder → words\n```\n#### Layers explained\n- **Convolution layer:** kernels of size K×K slide over the input; output size per side = ((W − K + 2P)/S) + 1; local receptive field + weight sharing → far fewer parameters than dense.\n- **Batch normalisation + ReLU:** stabilise and add non-linearity; residual connections (ResNet) make very deep networks trainable.\n- **Pooling:** max/average over windows halves spatial size, increases receptive field and gives shift tolerance.\n- **Flatten / global average pooling:** convert feature maps to a vector for the classifier.\n- **Fully connected layers + softmax:** output class probabilities.\n\n#### The deep hierarchy\nEarly layers detect edges and colour blobs → middle layers textures and motifs → deep layers parts and whole objects. Depth increases the abstraction of features; each pooling step increases the effective receptive field.\n\n#### Task-specific extensions\n- **Detection:** Faster R-CNN / YOLO add anchors, box regression, IoU and NMS (see object detection).\n- **Segmentation:** FCN/U-Net encoder–decoder with skip connections for pixel labels; Mask R-CNN for instances.\n- **Captioning:** CNN encoder features into an LSTM/attention decoder.\n- **Attention / Vision Transformer:** patch embeddings → self-attention layers instead of or in addition to convolutions.\n\n#### Modern practice\nTransfer learning from ImageNet, data augmentation, dropout/regularisation, lightweight models (MobileNet) for real-time deployment; applications in face recognition, medical imaging, autonomous driving, OCR and surveillance.",
+          "keywords": "backbone + heads, conv/BN/ReLU/pool/flatten/softmax, output-size formula, residual, detection/segmentation/captioning heads, ViT"
+        }
+      ]
+    }
+  ]
+}

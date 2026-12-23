@@ -1,0 +1,407 @@
+{
+  "unit": 3,
+  "title": "Deep Learning & Neural Networks",
+  "syllabus_ref": "UNIT-III: Introduction to Deep learning; Introduction to Neural Network (types and applications, Keras, ANN perceptron, multilayer perceptron and deep neural network, activation functions, feed forward network, cost function, backpropagation, gradient descent, regularization and dropout, batch normalization); Types of Neural Network (CNN, pooling, CNN layers, flattening and full connection, RNN, deep RNN, LSTM, GRU, transfer learning).",
+  "topics": [
+    {
+      "id": "u3-t1",
+      "title": "Deep learning: definition, relation to ML and working principle",
+      "notes": {
+        "definition": "Deep learning is a subset of machine learning that uses neural networks with many hidden layers to learn representations directly from raw data (images, text, audio), instead of relying on hand-crafted features.",
+        "simple": "Classical ML needs features engineered by humans (e.g. edges, n-grams); DL takes raw pixels or tokens and learns the features itself, layer by layer, by gradient descent on a loss. 'Deep' means many stacked layers.",
+        "example": "Image recognition: early layers detect edges, middle layers textures/parts, deeper layers whole objects. A CNN learns this hierarchy from labelled images. Other examples: speech recognition, machine translation, LLMs, image generation.",
+        "formula": "Each layer: h^(l) = φ( W^(l) h^(l−1) + b^(l) )\nPrediction: ŷ = f(h^(L));  Loss L(ŷ, y)\nTraining: min_θ L over θ = {W^(l), b^(l)} by backprop + gradient descent",
+        "confusion": "DL is not a different learning paradigm: it is still supervised, self-supervised, unsupervised or RL, just with deep neural networks. It needs large data and compute, and is not automatically interpretable ('deep' = layers, not 'deep thought')."
+      },
+      "mcqs": [
+        {
+          "id": "u3m1",
+          "q": "Deep learning is best described as:",
+          "options": [
+            "Machine learning using neural networks with many layers that learn features automatically from raw data",
+            "A rule-based expert system",
+            "Clustering without labels",
+            "Linear regression on tabular data"
+          ],
+          "answer": 0,
+          "explanation": "Deep learning = representation learning with multi-layer neural networks. Instead of hand-crafted features, layers learn a hierarchy of features end-to-end via gradient descent. It is a subset of machine learning, not a separate rule-based system.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        },
+        {
+          "id": "u3m2",
+          "q": "The key working principle of deep learning is that successive layers:",
+          "options": [
+            "Learn increasingly abstract features — edges → textures → objects — from the raw input",
+            "Store a lookup table of answers",
+            "Perform symbolic rule inference",
+            "Apply one fixed linear filter"
+          ],
+          "answer": 0,
+          "explanation": "Composition of non-linear layers builds a feature hierarchy: low-level patterns first, then combinations of them into higher-level concepts. The network is trained end-to-end by backpropagation, not by storing answers or symbolic rules.",
+          "source": "pyq", "year": "End Term Dec 2024", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u3-t2",
+      "title": "Neural networks: types, applications and the perceptron",
+      "notes": {
+        "definition": "An artificial neural network is a graph of layers of units; each unit computes a weighted sum of its inputs plus a bias and applies a non-linear activation. A perceptron is the simplest single-layer network.",
+        "simple": "Inputs arrive; weights encode their importance; the unit sums them, adds bias and applies φ; the output flows forward. A perceptron with a step activation is a binary linear classifier. Types: feedforward/MLP, CNN, RNN/LSTM/GRU, autoencoder, GAN, transformer, SOM.",
+        "example": "Pass/fail from study hours and attendance: score = w₁·hours + w₂·attendance + b; output 1 if score ≥ 0. The perceptron rule updates w, b whenever it misclassifies.",
+        "formula": "z = Σᵢ wᵢ xᵢ + b;  a = φ(z)\nPerceptron update: w ← w + η(y − ŷ)x;  b ← b + η(y − ŷ)\nMLP: a^(l) = φ(W^(l) a^(l−1) + b^(l))",
+        "confusion": "A single perceptron is a linear threshold unit and cannot solve XOR; an MLP with non-linear activations can. A 'neuron' is a mathematical unit, not a biological cell. Activation and learning rate are not weights."
+      },
+      "mcqs": [
+        {
+          "id": "u3m3",
+          "q": "An artificial perceptron computes:",
+          "options": [
+            "A weighted sum of inputs plus bias, passed through an activation function",
+            "A max-pool over a window",
+            "A dot product of query and key vectors",
+            "A nearest-neighbour vote"
+          ],
+          "answer": 0,
+          "explanation": "z = Σwᵢxᵢ + b, then a = φ(z) (step for the classic perceptron, sigmoid/ReLU in modern units). Max-pool belongs to CNNs, query-key attention to transformers.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        },
+        {
+          "id": "u3m4",
+          "q": "A single-layer perceptron with a step activation cannot solve:",
+          "options": ["XOR (a non-linearly separable problem)", "AND", "OR", "A threshold on one input"],
+          "answer": 0,
+          "explanation": "A perceptron draws a single linear decision boundary. XOR is not linearly separable (famous Minsky–Papert result); AND and OR are. A hidden layer with non-linear units is required for XOR.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        },
+        {
+          "id": "u3m5",
+          "q": "Which of the following is NOT a type of neural network?",
+          "options": ["Support Vector Machine", "Convolutional Neural Network", "Recurrent Neural Network", "Multilayer Perceptron"],
+          "answer": 0,
+          "explanation": "SVM is a kernel-based maximum-margin classifier, not a neural network. CNN, RNN and MLP are all neural network architectures (CNN for images, RNN for sequences, MLP for general tabular/feature data).",
+          "source": "pyq", "year": "End Term Dec 2024", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u3-t3",
+      "title": "Multilayer perceptron and feedforward networks",
+      "notes": {
+        "definition": "A multilayer perceptron (MLP) is a feedforward neural network with one or more hidden layers of non-linear units; information flows input → hidden → output with no cycles.",
+        "simple": "Hidden layers learn intermediate features. With enough hidden units and a non-linear activation, an MLP can approximate any continuous function. Training adjusts all weights by backpropagation plus gradient descent.",
+        "example": "Digit classifier: 28×28 image flattened to 784 → Dense 64 ReLU → Dense 32 ReLU → Dense 10 softmax for digits 0–9.",
+        "formula": "a^(1) = φ(W^(1)x + b^(1));  a^(2) = φ(W^(2)a^(1)+b^(2))\nŷ = softmax(W^(3)a^(2) + b^(3))\nLoss: L = −Σ_k y_k log ŷ_k   (categorical cross-entropy)",
+        "confusion": "Feedforward means no cycles in the computation graph (unlike an RNN). 'Dense'/'fully connected' means every input unit connects to every output unit. Stacking layers without non-linear activations collapses to one linear map."
+      },
+      "mcqs": [
+        {
+          "id": "u3m6",
+          "q": "A multilayer perceptron (MLP) with hidden layers and non-linear activations can:",
+          "options": [
+            "Represent non-linear functions such as XOR",
+            "Only represent linear functions",
+            "Be trained without data",
+            "Not be trained by backpropagation"
+          ],
+          "answer": 0,
+          "explanation": "Hidden non-linear units create a non-linear decision boundary; two hidden units suffice to represent XOR. MLPs are trained with backpropagation. Without non-linear activations, the whole MLP reduces to a linear map.",
+          "source": "generated", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u3-t4",
+      "title": "Activation functions: sigmoid, tanh and ReLU",
+      "notes": {
+        "definition": "An activation function adds non-linearity to a neuron: given the weighted sum z, the unit outputs a = φ(z). Common choices: sigmoid, tanh, ReLU (and variants), with softmax at a classification output.",
+        "simple": "Without non-linearity, stacked layers collapse into one linear map. Sigmoid squashes to (0,1); tanh to (−1,1); ReLU keeps positives and zeroes negatives. Hidden layers usually use ReLU; outputs use sigmoid (binary), softmax (multiclass) or linear (regression).",
+        "example": "ReLU(−2.5) = 0 and ReLU(2.5) = 2.5; sigmoid(0) = 0.5; tanh(0) = 0.",
+        "formula": "sigmoid: σ(z) = 1/(1+e^(−z)) ∈ (0,1);  σ′ = σ(1−σ)\ntanh: (e^z − e^(−z))/(e^z + e^(−z)) ∈ (−1,1);  tanh′ = 1 − tanh²\nReLU: max(0, z);  derivative 1 if z > 0 else 0\nsoftmax: e^(zᵢ)/Σⱼ e^(zⱼ)",
+        "confusion": "Sigmoid is not zero-centred (tanh is), and its saturation causes vanishing gradients in deep layers. ReLU is non-linear even though it is piecewise linear, and a unit stuck at z < 0 'dies' (leaky ReLU/ELU fix this). Softmax is an output normaliser, not a hidden-layer activation."
+      },
+      "mcqs": [
+        {
+          "id": "u3m7",
+          "q": "Which activation function outputs values in the range (−1, 1)?",
+          "options": ["Sigmoid", "Tanh", "ReLU", "Softmax"],
+          "answer": 1,
+          "explanation": "tanh(z) = (e^z − e^−z)/(e^z + e^−z) maps ℝ to (−1, 1) and is zero-centred. Sigmoid gives (0, 1) and is not zero-centred; ReLU gives [0, ∞); softmax outputs a probability distribution summing to 1.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        },
+        {
+          "id": "u3m8",
+          "q": "Which statement about ReLU(x) = max(0, x) is true?",
+          "options": [
+            "It outputs 0 for negative inputs and can suffer from 'dying ReLU' units",
+            "It outputs values in (−1, 1)",
+            "It saturates for large positive inputs",
+            "It is linear everywhere, including x < 0"
+          ],
+          "answer": 0,
+          "explanation": "For x < 0, ReLU = 0 and its derivative is 0, so a unit whose pre-activations stay negative never updates — the 'dying ReLU' problem. For x > 0 the derivative is 1, so it does not saturate on the positive side (that is why it trains deep nets well).",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        },
+        {
+          "id": "u3m9",
+          "q": "Why is sigmoid rarely used in the hidden layers of deep networks?",
+          "options": [
+            "Its outputs saturate, so gradients vanish and learning slows",
+            "It cannot produce a probability for binary classification",
+            "It outputs negative values",
+            "It has no derivative"
+          ],
+          "answer": 0,
+          "explanation": "σ(z) saturates at 0 and 1 for |z| large, where σ′ = σ(1−σ) ≈ 0. Backprop multiplies many such small derivatives, so gradients vanish in deep stacks. ReLU-family activations keep gradients healthy for positive inputs.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u3-t5",
+      "title": "Cost function, backpropagation and gradient descent",
+      "notes": {
+        "definition": "A cost (loss) function measures the error between prediction and target; backpropagation computes its gradient with respect to every weight by the chain rule; gradient descent updates the parameters in the negative gradient direction.",
+        "simple": "Forward pass gives ŷ and loss L(ŷ, y). The backward pass propagates the error from output to input, reusing local derivatives (δ per layer). Then weights update: w ← w − η ∂L/∂w, over mini-batches (SGD), the full dataset (batch GD) or one sample at a time (SGD).",
+        "example": "Linear neuron f(x) = wx + b with squared error L = (y − f)²: ∂L/∂w = −2(y − f)x, so w ← w + 2η(y − f)x. In an MLP, δ_out = (ŷ − y) ⊙ φ′(z_out) and δ_hidden = (Wᵀ δ) ⊙ φ′(z).",
+        "formula": "MSE: L = ½Σ(yᵢ − ŷᵢ)²;  cross-entropy: L = −Σ yᵢ log ŷᵢ\nδ^(L) = ∇_a L ⊙ φ′(z^(L))\nδ^(l) = ( (W^(l+1))ᵀ δ^(l+1) ) ⊙ φ′(z^(l))\n∂L/∂W^(l) = δ^(l) (a^(l−1))ᵀ;  W ← W − η ∂L/∂W",
+        "confusion": "Backpropagation is not the optimiser — it only computes gradients; gradient descent/Adam does the update. The learning rate η is a hyperparameter, not learned by backprop. Vanishing gradients in deep nets come from chains of small derivatives (sigmoid) and are mitigated by ReLU, batch norm and residual connections."
+      },
+      "mcqs": [
+        {
+          "id": "u3m10",
+          "q": "Backpropagation computes:",
+          "options": [
+            "Gradients of the loss with respect to each weight by applying the chain rule backward from the output layer",
+            "New weights directly without gradients",
+            "Only the forward activations",
+            "The experience replay buffer"
+          ],
+          "answer": 0,
+          "explanation": "Backprop is reverse-mode automatic differentiation: starting from ∂L/∂a at the output, each layer's δ and weight gradients are obtained by the chain rule. Gradient descent or Adam then uses these gradients to update weights.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        },
+        {
+          "id": "u3m11",
+          "q": "In gradient descent θ ← θ − η ∇J(θ), what happens if the learning rate η is too large?",
+          "options": [
+            "Training may oscillate or diverge",
+            "The gradient becomes zero permanently",
+            "The model stops using hidden layers",
+            "Nothing changes"
+          ],
+          "answer": 0,
+          "explanation": "A step bigger than the curvature allows overshoots the minimum, causing oscillation or divergence. Too small an η makes learning very slow. Learning-rate schedules or adaptive optimisers (Adam) address this.",
+          "source": "generated", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u3-t6",
+      "title": "Regularization, dropout and batch normalization",
+      "notes": {
+        "definition": "Regularisation reduces overfitting: L1/L2 weight decay, early stopping, data augmentation, dropout and (with a mild regularising effect) batch normalisation.",
+        "simple": "Dropout randomly sets a fraction p of activations to zero each training step, so units cannot co-adapt; at inference all units are used. Batch normalisation normalises each mini-batch to zero mean/unit variance and then applies learnable γ, β, so later layers get stable inputs; it allows larger learning rates and speeds up convergence.",
+        "example": "Keras: Dense(64, activation='relu') → Dropout(0.3) → Dense(10). CNN block: Conv2D → BatchNormalization() → ReLU.",
+        "formula": "Dropout: during training a ← a ⊙ m, m ∼ Bernoulli(1−p); at test a unchanged (Keras uses inverted dropout)\nBatch norm: μ_B = (1/m)Σxᵢ;  σ²_B = (1/m)Σ(xᵢ−μ_B)²;  x̂ᵢ = (xᵢ−μ_B)/√(σ²_B+ε);  yᵢ = γ x̂ᵢ + β",
+        "confusion": "Dropout does not remove units permanently — at test time all units are active. Batch norm uses batch statistics in training and running averages at inference (a mismatch risk with tiny batches). L2 weight decay and dropout are different regularisers even though both fight overfitting."
+      },
+      "mcqs": [
+        {
+          "id": "u3m12",
+          "q": "Dropout reduces overfitting by:",
+          "options": [
+            "Randomly deactivating units during training so the network does not rely on particular units",
+            "Increasing the number of layers",
+            "Normalising the activations of a mini-batch",
+            "Copying the target network"
+          ],
+          "answer": 0,
+          "explanation": "Each training step randomly zeroes activations with probability p, so no unit can co-adapt with a few fixed partners — an implicit ensemble effect. At inference all units are used. Normalising a batch is batch norm, not dropout.",
+          "source": "generated", "confidence": "verified"
+        },
+        {
+          "id": "u3m13",
+          "q": "Batch normalisation helps training by:",
+          "options": [
+            "Normalising each mini-batch's activations (zero mean, unit variance), then applying a learnable scale and shift",
+            "Removing the need for an activation function",
+            "Sorting the training data",
+            "Increasing the learning rate automatically"
+          ],
+          "answer": 0,
+          "explanation": "BN standardises activations per mini-batch (μ_B, σ²_B), then learns γ, β to restore expressiveness. This reduces internal covariate shift / stabilises gradient scales, permitting larger learning rates and faster convergence.",
+          "source": "generated", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u3-t7",
+      "title": "Keras and TensorFlow basics",
+      "notes": {
+        "definition": "Keras is the high-level API of TensorFlow for building and training neural networks; TensorFlow is the underlying computation engine with automatic differentiation (tf.GradientTape) and hardware acceleration.",
+        "simple": "Define the model (Sequential or Functional), compile with loss/optimizer/metrics, fit on data (or write a custom loop with GradientTape), evaluate/predict, save. Layers are objects: Dense, Conv2D, MaxPooling2D, LSTM, Dropout, BatchNormalization.",
+        "example": "model = keras.Sequential([Input(784), Dense(128, activation='relu'), Dropout(0.2), Dense(10, activation='softmax')]); model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy']); model.fit(X, y, epochs=10, batch_size=32).",
+        "formula": "model = tf.keras.Sequential([...])\nmodel.compile(optimizer=..., loss=..., metrics=[...])\nmodel.fit(x, y, epochs=..., batch_size=...)\nmodel.evaluate(x, y); model.predict(x)",
+        "confusion": "model.fit() is not enough when the target depends on the model (e.g. DQN) — use tf.GradientTape with an optimizer. Keras does not implement RL algorithms by itself (TF-Agents does). Always compile before fitting."
+      },
+      "mcqs": [
+        {
+          "id": "u3m14",
+          "q": "In Keras, which model class stacks layers in a linear sequence?",
+          "options": ["Sequential", "GradientTape", "Optimizer", "Callback"],
+          "answer": 0,
+          "explanation": "Sequential builds a model by adding layers one after another (linear pipeline). The Functional API handles branching/multi-input models. GradientTape records operations for gradients; Optimizer applies updates.",
+          "source": "generated", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u3-t8",
+      "title": "Convolutional neural networks (CNN)",
+      "notes": {
+        "definition": "A CNN is a feedforward network for grid data (images) that uses local convolution filters, pooling and weight sharing to exploit spatial structure.",
+        "simple": "A conv layer slides small kernels across the image, each producing a feature map (edges, textures); pooling shrinks width and height; stacked conv+pool build a feature hierarchy; flatten converts to a vector; dense layers classify. Weight sharing means the same kernel detects a feature anywhere — far fewer parameters than a dense net.",
+        "example": "LeNet-style: 28×28 input → Conv(6, 5×5, ReLU) → MaxPool(2×2) → Conv(16, 5×5, ReLU) → MaxPool → Flatten → Dense(120) → Dense(10, softmax). Real-time uses: face unlock, medical imaging, traffic-sign recognition, object detection, video surveillance.",
+        "formula": "Output size per side: ((W − K + 2P)/S) + 1\nConv params: (K·K·C_in + 1)·C_out\nMaxPool2D(2×2, stride 2) halves width and height",
+        "confusion": "Pooling has no learned weights and never increases spatial size. A conv layer is fully connected only locally — weight sharing is what reduces parameters, not sparsity tricks. Flatten + dense is the classifier head; CNNs do not model sequence order (that is RNN/transformer territory)."
+      },
+      "mcqs": [
+        {
+          "id": "u3m15",
+          "q": "The main purpose of a pooling layer in a CNN is to:",
+          "options": [
+            "Reduce the spatial size of feature maps, lowering parameters and computation and giving some translation invariance",
+            "Increase the number of channels",
+            "Learn class probabilities directly",
+            "Flatten the array into a vector"
+          ],
+          "answer": 0,
+          "explanation": "Max/average pooling downsamples each channel's feature map (e.g. 2×2 → 1 value), cutting width/height and computation and making features slightly invariant to small shifts. Pooling has no trainable weights; flatten is a separate layer.",
+          "source": "pyq", "year": "End Term Dec 2024", "confidence": "verified"
+        },
+        {
+          "id": "u3m16",
+          "q": "Which layer converts 2-D feature maps into a 1-D vector before the dense layers?",
+          "options": ["Flatten", "Conv2D", "MaxPooling2D", "Dropout"],
+          "answer": 0,
+          "explanation": "Flatten unrolls the (height, width, channels) tensor into a vector so that Dense layers (which need 1-D input) can classify. Conv2D and pooling operate on 2-D spatial maps; Dropout only zeroes activations.",
+          "source": "pyq", "year": "End Term Dec 2024", "confidence": "verified"
+        },
+        {
+          "id": "u3m17",
+          "q": "A convolutional layer uses:",
+          "options": [
+            "A small kernel sharing its weights across spatial positions (local receptive fields, weight sharing)",
+            "A separate weight per pixel position",
+            "A fixed identity mapping",
+            "Recurrent connections over time"
+          ],
+          "answer": 0,
+          "explanation": "Each filter is a small K×K×C_in kernel applied at every position, so the same feature detector is reused across the image. This local connectivity + weight sharing is why a CNN has far fewer parameters than a dense network and is translation-equivariant.",
+          "source": "generated", "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u3-t9",
+      "title": "RNN, LSTM, GRU and transfer learning",
+      "notes": {
+        "definition": "RNNs process sequences with a hidden state that carries past information; LSTM and GRU add gates to preserve long-term dependencies. Transfer learning reuses knowledge from a usually larger source task on a target task.",
+        "simple": "At each step a plain RNN computes hₜ = φ(Wxₜ + Uhₜ₋₁ + b), so the hidden state persists through time. Training uses backpropagation through time; gradients vanish/explode over long sequences. LSTM adds a cell state cₜ and three gates (forget, input, output); GRU has two gates (update, reset) and fewer parameters.",
+        "example": "Sentiment/next-word prediction: word embeddings fed one by one; final LSTM hidden state → classifier. Video-to-text: CNN frame features fed to an LSTM decoder. Transfer learning: fine-tune a pretrained ResNet on a small medical-image dataset.",
+        "formula": "LSTM gates: fₜ=σ(W_f xₜ+U_f hₜ₋₁+b_f);  iₜ=σ(...);  oₜ=σ(...)\ncₜ = fₜ⊙cₜ₋₁ + iₜ⊙tanh(W_c xₜ+U_c hₜ₋₁+b_c);  hₜ = oₜ⊙tanh(cₜ)\nGRU: zₜ=σ(W_z xₜ+U_z hₜ₋₁);  rₜ=σ(...);  h̃ₜ=tanh(W xₜ+U(rₜ⊙hₜ₋₁));  hₜ=(1−zₜ)⊙hₜ₋₁+zₜ⊙h̃ₜ",
+        "confusion": "Forget gate = 1 means keep the cell state (not erase it); it is not 'forgetting everything'. LSTM is still sequential — it is not parallel like a transformer. Transfer learning starts from pretrained weights, not from random initialisation (that is training from scratch)."
+      },
+      "mcqs": [
+        {
+          "id": "u3m18",
+          "q": "In an LSTM, which gate decides how much of the previous cell state to keep?",
+          "options": ["Forget gate", "Input gate", "Output gate", "Attention gate"],
+          "answer": 0,
+          "explanation": "cₜ = fₜ⊙cₜ₋₁ + iₜ⊙c̃ₜ. The forget gate fₜ (sigmoid output between 0 and 1) multiplies the old cell state: 1 keeps it, 0 erases it. The input gate controls new information, and the output gate controls what is exposed in hₜ.",
+          "source": "pyq", "year": "End Term Dec 2025–Jan 2026", "confidence": "verified"
+        },
+        {
+          "id": "u3m19",
+          "q": "Compared with an LSTM, a GRU:",
+          "options": [
+            "Has two gates (update and reset) and no separate cell state, so it has fewer parameters",
+            "Has four gates and no cell state",
+            "Has no gates at all",
+            "Cannot process sequences"
+          ],
+          "answer": 0,
+          "explanation": "GRU merges input and forget into an update gate and adds a reset gate; it keeps the hidden state directly instead of a separate cell state, making it faster and smaller. Accuracy is often comparable to LSTM.",
+          "source": "generated", "confidence": "verified"
+        },
+        {
+          "id": "u3m20",
+          "q": "Transfer learning means:",
+          "options": [
+            "Reusing a model pre-trained on a large dataset as the starting point (or fixed feature extractor) for a new task",
+            "Training a network from random weights on target data only",
+            "Moving data between databases",
+            "Transferring rewards from one RL task to another"
+          ],
+          "answer": 0,
+          "explanation": "A model trained on a large source dataset (e.g. ImageNet) supplies low-level/general features. For a small target dataset you either freeze the convolutional base and train a new head, or fine-tune some deeper layers with a small learning rate.",
+          "source": "generated", "confidence": "verified"
+        }
+      ]
+    }
+  ],
+  "descriptive": [
+    {
+      "id": "u3d1",
+      "q": "Define a neural network. What are its types and applications? What is a perceptron? Discuss its structure and uses.",
+      "marks": 12.5,
+      "source": "pyq",
+      "year": "End Term Dec 2025–Jan 2026",
+      "qno": "Q6",
+      "outline": [
+        "Definition: computational model of connected units in layers; each unit computes z = Σwᵢxᵢ + b and applies a non-linear activation φ(a); network learns by adjusting weights through backpropagation and gradient descent — inspired by neurons but purely mathematical.",
+        "Structure: input layer, one or more hidden layers, output layer; feedforward (MLP), with activation functions (sigmoid, tanh, ReLU).",
+        "Types: Feedforward/MLP (tabular/classification/regression), CNN (images/vision), RNN/LSTM/GRU (sequences/time series/NLP), Autoencoders (compression, anomaly detection), GANs (image generation), Transformers (NLP/vision), SOM (clustering), Radial basis network.",
+        "Applications: image classification and object detection, speech recognition, machine translation, sentiment analysis, recommendation, fraud detection, medical diagnosis, forecasting, robot control (RL policies).",
+        "Perceptron definition: simplest single-layer neural network — input vector with weights w, bias b, activation (step/sign): ŷ = sign(wᵀx + b); it is a linear classifier and learns by the perceptron rule w ← w + η(y−ŷ)x.",
+        "Structure diagram: inputs x₁…xₙ → weights → sum Σ → activation → output. Uses: binary classification on linearly separable data, building block of MLPs; limitation: XOR (needs hidden layer)."
+      ],
+      "marking_guide": "12.5 marks: NN definition + structure 3 · types 3 · applications 2.5 · perceptron structure/uses 3 · limitation/diagram 1."
+    },
+    {
+      "id": "u3d2",
+      "q": "Discuss cost function, backpropagation and gradient descent in neural networks. Provide suitable example.",
+      "marks": 12.5,
+      "source": "pyq",
+      "year": "End Term Dec 2025–Jan 2026",
+      "qno": "Q7",
+      "outline": [
+        "Cost function: measures gap between predicted ŷ and target y. MSE L = ½Σ(y−ŷ)² for regression; binary cross-entropy −[y log ŷ + (1−y)log(1−ŷ)]; categorical cross-entropy −Σ yₖ log ŷₖ. It defines the optimisation objective.",
+        "Forward pass: input → weighted sums + activations → output → loss.",
+        "Gradient descent: θ ← θ − η ∇θL. Batch (all data), stochastic (one sample), mini-batch (best of both); convex-ish loss landscape; η too large → diverge, too small → slow; variants SGD with momentum, RMSprop, Adam.",
+        "Backpropagation: chain rule from output to input. Output δ^(L) = ∇_a L ⊙ φ′(z^(L)). Hidden δ^(l) = (W^(l+1))ᵀ δ^(l+1) ⊙ φ′(z^(l)). Weight gradient ∂L/∂W^(l) = δ^(l)(a^(l−1))ᵀ; bias gradient = δ^(l).",
+        "Example: one linear neuron ŷ = wx + b with L = ½(y−ŷ)²: ∂L/∂w = (ŷ−y)x, w ← w − η(ŷ−y)x; or a 2-layer MLP on XOR/digits: forward → MSE/cross-entropy → backprop deltas → update layers, epochs until loss converges.",
+        "Backprop is not an optimiser: it computes gradients; gradient descent/Adam applies the update. Vanishing gradients (sigmoid) and mitigations (ReLU, batch norm)."
+      ],
+      "marking_guide": "12.5 marks: cost functions 2.5 · gradient descent (types, η) 3 · backprop equations 4 · worked example 2 · distinction backprop vs optimiser 1."
+    },
+    {
+      "id": "u3d3",
+      "q": "Illustrate about the Convolutional Neural Network and its application in real-time.",
+      "marks": 12.5,
+      "source": "pyq",
+      "year": "End Term Dec 2024",
+      "qno": "Q7",
+      "outline": [
+        "Motivation: images are grids with spatial correlation; a dense layer on a 224×224 RGB image would need ~150k params per unit — CNNs exploit local connectivity and weight sharing.",
+        "Layers: convolution (kernels/filters, stride, padding, feature maps; output size ((W−K+2P)/S)+1); activation (ReLU); pooling (max/average, downsample, translation invariance); flatten; fully connected/dense; dropout; softmax output.",
+        "Hierarchy: edges → textures → parts → objects; depth increases channels, pooling reduces spatial size.",
+        "Diagram: Input 32×32×3 → Conv 8 filters 3×3 → ReLU → MaxPool 2×2 → Conv 16 filters 3×3 → MaxPool → Flatten → Dense 128 → Dense 10 softmax. Params: (K·K·C_in+1)·C_out per conv.",
+        "Real-time applications: face recognition/unlock, pedestrian detection for autonomous vehicles, traffic-sign/object detection (YOLO single-shot), medical imaging (tumour detection), video surveillance, gesture recognition, OCR on phones; real-time needs lightweight models (MobileNet), quantisation/edge deployment.",
+        "Mention limitation and extensions: translation invariance, multiple channels, residual connections; object detection two-stage vs one-stage."
+      ],
+      "marking_guide": "12.5 marks: motivation 1.5 · layer types + formulas/diagram 5 · parameter sharing 1.5 · real-time applications 3 · limitations/lightweight 1.5."
+    }
+  ]
+}

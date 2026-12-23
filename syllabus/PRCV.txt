@@ -1,0 +1,32 @@
+Pattern Recognition and Computer Vision
+Course Objectives :
+
+Understand the in-depth concept of Pattern Recognition
+Implement Bayes Decision Theory
+Understand the in-depth concept of Perception and related Concepts
+Understand the concept of ML Pattern Classification
+Course Outcomes (CO)
+
+CO 1 - Discuss various concepts of pattern recognition
+CO 2 - Understanding various algorithms
+CO 3 - Explain and apply various computer vision techniques
+CO 4 - Describe the concept of shape analysis and filtering
+UNIT-I
+Induction Algorithms. Rule Induction. Decision Trees. Bayesian Methods. The Basic Naıve Bayes Classifier. Naive Bayes Induction for Numeric Attributes. Correction to the Probability Estimation. Laplace Correction. No Match. Other Bayesian Methods. Other Induction Methods. Neural Networks. Genetic Algorithms. Instance-based Learning. Support Vector Machines.
+
+UNIT-II
+About Statistical Pattern Recognition. Classification and regression. Features and Feature Vectors, and Classifiers. Pre-processing and feature extraction. The curse of dimensionality. Polynomial curve fitting. Model complexity. Multivariate non-linear functions. Bayes' theorem. Decision boundaries. Parametric methods. Sequential parameter estimation. Linear discriminant functions. Fisher's linear discriminant. Feed-forward network mappings.
+
+UNIT-III
+Review of image processing techniques – classical filtering operations – thresholding techniques – edge detection techniques – corner and interest point detection – mathematical morphology – texture.
+
+UNIT – IV
+Binary shape analysis – connectedness – object labelling and counting – size filtering – distance functions – skeletons and thinning – deformable shape analysis – boundary tracking procedures – active contours – shape models and shape recognition – centroidal profiles – handling occlusion – boundary length measures – boundary descriptors – chain codes – Fourier descriptors – region descriptors – moments.
+
+Textbook(s):
+Pattern Classification, Richard O. Duda, Peter E. Hart, and David G. Stork. Wiley, 2000, 2nd Edition
+D. L. Baggio et al., Mastering OpenCV with Practical Computer Vision Projects, Packt Publishing, 2012.
+
+References:
+Pattern Recognition, Jürgen Beyerer, Matthias Richter, and Matthias Nagel. 2018
+E. R. Davies, Computer & Machine Vision, Fourth Edition, Academic Press, 2012

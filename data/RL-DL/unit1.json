@@ -1,0 +1,412 @@
+{
+  "unit": 1,
+  "title": "RL Foundation & Tabular Methods",
+  "syllabus_ref": "UNIT-I: Reinforcement Learning Foundation (RL terms, features and elements, RL framework and MDP, policies, value functions and Bellman equations, exploration vs exploitation, code standards and libraries in RL) and Tabular Methods and Q-networks (dynamic programming, Monte Carlo, TD(0), SARSA, Q-learning, DQN, DDQN, Dueling DQN, Prioritised Experience Replay).",
+  "topics": [
+    {
+      "id": "u1-t1",
+      "title": "RL: definition, terms, features, elements and framework",
+      "notes": {
+        "definition": "Reinforcement Learning (RL) is learning to choose actions that maximise cumulative reward by interacting with an environment that returns a reward and the next state.",
+        "simple": "There are no labelled answers. The agent tries actions, sees reward and the next state, and improves its behaviour. It is trial-and-error learning with delayed feedback — unlike supervised learning (labelled examples) and unsupervised learning (no reward).",
+        "example": "A robot in a maze: reaching the goal gives +1, every step costs −1. After many episodes the agent learns the shortest path without anyone marking it correct.",
+        "formula": "state s → agent → action a → environment → reward r, next state s′\n\nElements (Sutton & Barto): policy π, reward signal R, value function v, model (optional).\nReturn: G = r₁ + γr₂ + γ²r₃ + …",
+        "confusion": "Reward and value are different: reward is the immediate signal, value is the long-term total you expect. RL does not need a model of the environment; model-free methods learn purely from experience."
+      },
+      "mcqs": [
+        {
+          "id": "u1m1",
+          "q": "Which element of an RL framework expresses the long-term desirability of states and state–action pairs?",
+          "options": [
+            "Policy",
+            "Reward signal",
+            "Value function",
+            "Environment model"
+          ],
+          "answer": 2,
+          "explanation": "Policy = the agent's behaviour; reward signal = the immediate goal; value function = long-term desirability; model = the environment's dynamics. Sutton & Barto name policy, reward and value as the required elements, and model as optional.",
+          "source": "pyq",
+          "year": "End Term Dec 2024",
+          "confidence": "verified"
+        },
+        {
+          "id": "u1m2",
+          "q": "Which sequence correctly describes the agent–environment loop?",
+          "options": [
+            "Agent takes action → environment moves to a new state and returns a reward → agent observes state and reward",
+            "Environment takes action → agent returns a reward",
+            "Agent observes a reward → environment picks the action → state",
+            "Agent updates its policy → environment sends the reward → no state"
+          ],
+          "answer": 0,
+          "explanation": "At step t the agent is in state sₜ, picks aₜ, and the environment returns rₜ₊₁ and sₜ₊₁. The reward received depends on the action just taken, which is why feedback is delayed and evaluative.",
+          "source": "pyq",
+          "year": "End Term Dec 2025–Jan 2026",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u1-t2",
+      "title": "Markov Decision Process (MDP)",
+      "notes": {
+        "definition": "An MDP is the tuple (S, A, P, R, γ) describing a fully observable sequential decision problem.",
+        "simple": "The agent sees state s, picks action a, gets reward r and moves to s′ with probability P(s′|s,a). The Markov property says what happens next depends only on the current state and action, not the earlier history.",
+        "example": "Robot vacuum on a grid: states = cells, actions = up/down/left/right, reward = +5 for a cleaned room and −1 per move, P = determinism (or slip probabilities).",
+        "formula": "MDP = (S, A, P, R, γ)\nP(s′|s,a) = Pr(Sₜ₊₁ = s′ | Sₜ = s, Aₜ = a)\nGₜ = Σₖ₌₀^∞ γᵏ Rₜ₊ₖ₊₁",
+        "confusion": "The policy π is not part of the MDP — the MDP is the environment, the policy is the agent's rule. A POMDP breaks the Markov property because the agent sees only part of the state."
+      },
+      "mcqs": [
+        {
+          "id": "u1m3",
+          "q": "In an MDP, what does the transition probability P(s′|s, a) give?",
+          "options": [
+            "Probability of choosing action a in state s",
+            "Probability of moving to state s′ after taking action a in state s",
+            "Expected reward of action a",
+            "Probability that state s is terminal"
+          ],
+          "answer": 1,
+          "explanation": "P(s′|s,a) is the environment's dynamics: how likely the next state is s′ given current state s and action a. Action choice belongs to the policy π(a|s), and expected reward is a separate part of the MDP.",
+          "source": "pyq",
+          "year": "Mid Term Oct 2026",
+          "confidence": "verified"
+        },
+        {
+          "id": "u1m4",
+          "q": "A discount factor γ = 0 means the agent:",
+          "options": [
+            "Cares only about the immediate reward",
+            "Always prefers delayed rewards",
+            "Ignores its policy",
+            "Only explores"
+          ],
+          "answer": 0,
+          "explanation": "Return G = Σ γᵏ rₖ₊₁. With γ = 0 every future term is zero, so G = r₁: the agent is myopic. As γ → 1 future rewards count almost fully.",
+          "source": "generated",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u1-t3",
+      "title": "Policies, value functions and Bellman equations",
+      "notes": {
+        "definition": "A policy π(a|s) is the agent's action distribution; V^π(s) is expected return from s following π; Q^π(s,a) is expected return after taking a then following π. Bellman equations express these values recursively.",
+        "simple": "Value = immediate reward + discounted value of the next state. The Bellman equation turns an infinite sum into a one-step recursion, which is exactly what every TD/Q-learning update uses.",
+        "example": "Two-state chain s1 → s2 (terminal), s1 gives reward 1, γ = 0.9: V(s1) = 1 + 0.9 × 0 = 1. If s2 also returns 2 in the next step, V(s1) = 1 + 0.9 × 2 = 2.8.",
+        "formula": "V^π(s) = Σ_a π(a|s) Σ_{s′,r} p(s′,r|s,a) [ r + γ V^π(s′) ]\nQ^π(s,a) = Σ_{s′,r} p(s′,r|s,a) [ r + γ Σ_a′ π(a′|s′) Q^π(s′,a′) ]\nV*(s) = max_a Q*(s,a);  Q*(s,a) = E[ r + γ max_a′ Q*(s′,a′) ]",
+        "confusion": "Q^π is for a fixed policy, Q* is the optimal one. V(s) has no action argument; Q(s,a) does. γ does not scale rewards — it only discounts future ones."
+      },
+      "mcqs": [
+        {
+          "id": "u1m5",
+          "q": "With γ = 0.9, a state always gives reward 1 and its next state has value 10. What is the state's Bellman value?",
+          "options": [
+            "9.1",
+            "10",
+            "10.9",
+            "19"
+          ],
+          "answer": 1,
+          "explanation": "V(s) = R + γV(s′) = 1 + 0.9 × 10 = 10. The immediate reward is added to the discounted value of the next state.",
+          "source": "pyq",
+          "year": "Mid Term Oct 2026",
+          "confidence": "verified"
+        },
+        {
+          "id": "u1m6",
+          "q": "The Bellman optimality equation for Q*(s, a) is:",
+          "options": [
+            "Q*(s,a) = E[ r + γ Σ_a′ π(a′|s′) Q(s′,a′) ]",
+            "Q*(s,a) = E[ r + γ max_a′ Q*(s′,a′) ]",
+            "Q*(s,a) = E[ r − γ Q*(s′,a′) ]",
+            "Q*(s,a) = max_a π(a|s) V(s)"
+          ],
+          "answer": 1,
+          "explanation": "For the optimal action-value function you take the best action in the next state: Q*(s,a) = E[r + γ max_a′ Q*(s′,a′)]. The first option is the Bellman expectation equation for a fixed policy.",
+          "source": "pyq",
+          "year": "End Term Dec 2025–Jan 2026",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u1-t4",
+      "title": "Exploration vs exploitation",
+      "notes": {
+        "definition": "Exploration is trying actions with uncertain outcomes to gain information; exploitation is choosing the action that currently looks best to maximise reward.",
+        "simple": "You cannot know whether an untried action is better until you try it, but trying costs reward now. Standard fix: ε-greedy — random action with probability ε, otherwise the greedy action, with ε decayed over training.",
+        "example": "Restaurant choice: always visiting the current favourite exploits; occasionally trying a new place explores. Multi-armed bandit with ε = 0.1 explores 10% of pulls at random.",
+        "formula": "π(a|s) = 1 − ε + ε/|A|  if a = argmax Q(s,a);  else ε/|A|\nUCB: aₜ = argmax_a [ Q(a) + c √(ln t / N(a)) ]",
+        "confusion": "Exploration does not mean random forever: it matters early and should shrink as estimates improve. ε-greedy explores uniformly; optimistic initialisation and UCB explore in a directed way."
+      },
+      "mcqs": [
+        {
+          "id": "u1m7",
+          "q": "An ε-greedy policy with ε = 0.1 chooses a random action with probability:",
+          "options": [
+            "0.1",
+            "0.9",
+            "0.05",
+            "1.0"
+          ],
+          "answer": 0,
+          "explanation": "ε is the exploration probability: with ε = 0.1 pick a uniformly random action, otherwise (0.9) pick the currently best action. ε is decayed over training.",
+          "source": "pyq",
+          "year": "Mid Term Oct 2026",
+          "confidence": "verified"
+        },
+        {
+          "id": "u1m8",
+          "q": "Which method explores by reducing the random-action probability as training progresses?",
+          "options": [
+            "Always-greedy selection",
+            "ε-decay (annealing ε toward 0)",
+            "Increasing the discount factor",
+            "Experience replay"
+          ],
+          "answer": 1,
+          "explanation": "Early on the agent explores with high ε to learn values; later it decays ε so it exploits what it has learned. Always-greedy explores nothing, and γ/replay are unrelated to exploration.",
+          "source": "generated",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u1-t5",
+      "title": "Dynamic programming: policy iteration and value iteration",
+      "notes": {
+        "definition": "Dynamic programming solves an MDP when the model (P and R) is known, by computing value functions from the Bellman equations over all states.",
+        "simple": "Policy iteration alternates full policy evaluation with policy improvement until the policy stops changing. Value iteration applies the optimality backup repeatedly until values converge, then reads off the greedy policy.",
+        "example": "Grid world with known transitions: start with V = 0; repeatedly set V(s) ← max_a Σ p(s′,r|s,a)[r + γV(s′)]; after a few sweeps values converge and the greedy arrows point to the goal.",
+        "formula": "Value iteration: Vₖ₊₁(s) ← max_a Σ_{s′,r} p(s′,r|s,a) [ r + γ Vₖ(s′) ]\nPolicy evaluation: V^π(s) ← Σ_a π(a|s) Σ_{s′,r} p(s′,r|s,a) [ r + γ V^π(s′) ]\nRequired properties: optimal substructure + overlapping subproblems.",
+        "confusion": "DP needs a model and sweeps over every state (small, discrete state space). It is not sampling-based like Monte Carlo or TD. In the Dec 2024 paper the 'two required properties' are optimal substructure and overlapping subproblems, not the Markov property."
+      },
+      "mcqs": [
+        {
+          "id": "u1m9",
+          "q": "Which two properties are required for dynamic programming?",
+          "options": [
+            "Optimal substructure and overlapping subproblems",
+            "Convexity and differentiability",
+            "Markov property and convexity",
+            "Linearity and stationarity"
+          ],
+          "answer": 0,
+          "explanation": "Optimal substructure lets an optimal solution be built from optimal sub-solutions (the Bellman backup); overlapping subproblems let each state's value be computed once and reused. DP then sweeps over all states using the model.",
+          "source": "pyq",
+          "year": "End Term Dec 2024",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u1-t6",
+      "title": "Monte Carlo, TD(0), SARSA and Q-learning",
+      "notes": {
+        "definition": "Monte Carlo estimates values from complete sampled returns; temporal-difference (TD) learning updates an estimate from the next state's current estimate (bootstrapping) after every step.",
+        "simple": "MC: run an episode, then V(s) ← V(s) + α[Gₜ − V(s)]. TD(0): after one step V(s) ← V(s) + α[r + γV(s′) − V(s)] — no need to wait. MC is unbiased but noisy; TD is biased but low-variance and online.",
+        "example": "Maze to a goal: MC waits until the goal is reached and averages the return from each visited cell; TD(0) updates a cell's value right away from the next cell's value.",
+        "formula": "MC: V(s) ← V(s) + α [ Gₜ − V(s) ]\nTD(0): V(s) ← V(s) + α [ r + γ V(s′) − V(s) ]\nSARSA (on-policy): Q(s,a) ← Q(s,a) + α [ r + γ Q(s′,a′) − Q(s,a) ]\nQ-learning (off-policy): Q(s,a) ← Q(s,a) + α [ r + γ max_a′ Q(s′,a′) − Q(s,a) ]",
+        "confusion": "TD(0) is still model-free — it uses the observed next state and bootstraps; it does not need P or R. SARSA uses the next action actually taken; Q-learning uses the max. Monte Carlo needs terminal episodes; TD(0) can learn on continuing tasks."
+      },
+      "mcqs": [
+        {
+          "id": "u1m10",
+          "q": "Which statement correctly contrasts Monte Carlo with TD(0)?",
+          "options": [
+            "Monte Carlo uses complete-episode returns (no bootstrapping), unbiased but high variance; TD(0) bootstraps, biased but lower variance",
+            "Monte Carlo needs an environment model; TD(0) does not",
+            "TD(0) must wait for the episode to end",
+            "Monte Carlo is off-policy only"
+          ],
+          "answer": 0,
+          "explanation": "MC waits for the real return Gₜ, so it is unbiased but noisy and episodic-only. TD(0) updates from r + γV(s′), an estimate, so it is biased early but lower variance and works online/continuing.",
+          "source": "pyq",
+          "year": "End Term Dec 2025–Jan 2026",
+          "confidence": "verified"
+        },
+        {
+          "id": "u1m11",
+          "q": "Which of these algorithms is on-policy?",
+          "options": [
+            "Q-learning (updates toward the max over next actions)",
+            "SARSA (updates using the action actually taken next)",
+            "Deep Q-Network (DQN) with a target network",
+            "Prioritised experience replay"
+          ],
+          "answer": 1,
+          "explanation": "SARSA uses the next action a′ that the current ε-greedy policy actually chose, so it evaluates the policy it is following. Q-learning uses max_a′ Q(s′,a′) — a different (greedy) policy — so it is off-policy.",
+          "source": "generated",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u1-t7",
+      "title": "Deep Q-Networks: DQN, DDQN, Dueling DQN, Prioritised Experience Replay",
+      "notes": {
+        "definition": "DQN approximates the Q-function with a neural network for large state spaces, stabilised by experience replay and a target network.",
+        "simple": "Store transitions (s,a,r,s′,done) in a replay buffer; sample random mini-batches to break correlation; regress Q(s,a) toward r + γ max_a′ Q_target(s′,a′), where Q_target is an older copy synced every C steps. Actions are chosen ε-greedily.",
+        "example": "Atari: input is the last 4 stacked frames, output is one Q-value per joystick action; ε decays from 1.0 to 0.1 during training.",
+        "formula": "L(θ) = E[ ( r + γ max_a′ Q(s′,a′; θ⁻) − Q(s,a; θ) )² ]\nθ⁻ ← θ every C steps (target network)\nDDQN: r + γ Q(s′, argmax_a′ Q(s′,a′; θ); θ⁻)\nDueling: Q(s,a) = V(s) + A(s,a)\nPER: p_i ∝ |δ_i|^α,  w_i = (N·P(i))^(−β)",
+        "confusion": "The target network is not jointly trained — its weights are copied, not learned. DQN is off-policy so replay is valid; on-policy SARSA cannot naively reuse old data. DDQN and Dueling are independent improvements that can be combined."
+      },
+      "mcqs": [
+        {
+          "id": "u1m12",
+          "q": "In DQN, the target network is used because:",
+          "options": [
+            "It stores the replay buffer",
+            "Its weights are a periodically-updated copy of the Q-network, giving stable targets",
+            "It selects the exploratory action",
+            "It computes the policy gradient"
+          ],
+          "answer": 1,
+          "explanation": "The target r + γ max Q_target(s′) would be a moving target if computed with the same weights being updated. A copy synced every C steps keeps the regression target stable and prevents divergence.",
+          "source": "pyq",
+          "year": "Mid Term Oct 2026",
+          "confidence": "verified"
+        },
+        {
+          "id": "u1m13",
+          "q": "Experience replay helps DQN training by:",
+          "options": [
+            "Removing the need for a neural network",
+            "Breaking correlations between consecutive samples and reusing rare transitions",
+            "Guaranteeing convergence to the global optimum",
+            "Making training on-policy"
+          ],
+          "answer": 1,
+          "explanation": "Transitions are stored in a buffer and sampled in random mini-batches. This decorrelates sequential frames, reuses informative experiences, and is legitimate because DQN is off-policy.",
+          "source": "pyq",
+          "year": "Mid Term Oct 2026",
+          "confidence": "verified"
+        },
+        {
+          "id": "u1m14",
+          "q": "In Dueling DQN, every Q-value is decomposed as:",
+          "options": [
+            "Q(s,a) = V(s) + A(s,a)",
+            "Q(s,a) = V(s) × A(s,a)",
+            "Q(s,a) = π(a|s) − V(s)",
+            "Q(s,a) = r + γV(s′)"
+          ],
+          "answer": 0,
+          "explanation": "The dueling architecture splits into a state-value stream V(s) and an advantage stream A(s,a), with A(s,a) = Q(s,a) − V(s). It lets the network learn state values without having to evaluate every action.",
+          "source": "generated",
+          "confidence": "verified"
+        },
+        {
+          "id": "u1m15",
+          "q": "Prioritised Experience Replay samples transitions with probability tied to:",
+          "options": [
+            "A uniform random choice",
+            "The magnitude of their TD error",
+            "Episode length",
+            "The sign of the reward"
+          ],
+          "answer": 1,
+          "explanation": "PER samples with p_i ∝ |δ_i|^α so surprising (high TD-error) transitions are replayed more often; importance weights correct for the sampling bias. Uniform replay is the special case α = 0.",
+          "source": "generated",
+          "confidence": "verified"
+        },
+        {
+          "id": "u1m16",
+          "q": "Double DQN (DDQN) reduces overestimation because it:",
+          "options": [
+            "Uses the online network to select the next action and the target network to evaluate it",
+            "Removes the target network",
+            "Takes two gradient steps per batch",
+            "Uses the average of two critics only"
+          ],
+          "answer": 0,
+          "explanation": "Plain DQN's max over noisy Q-values overestimates. DDQN decouples selection and evaluation: a* = argmax_a′ Q(s′,a′; θ), then target = r + γ Q(s′,a*; θ⁻).",
+          "source": "generated",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "u1-t8",
+      "title": "RL code standards and libraries (Python, Keras, TensorFlow)",
+      "notes": {
+        "definition": "RL algorithms are usually implemented in Python with NumPy plus a deep-learning library (TensorFlow/Keras or PyTorch) and an environment library such as Gymnasium.",
+        "simple": "Keras/TensorFlow provide ready-made layers, optimizers, GPU support and automatic differentiation. A DQN is then a few Dense layers, a replay buffer and a training loop inside tf.GradientTape.",
+        "example": "model = Sequential([Dense(64,'relu'), Dense(64,'relu'), Dense(n_actions)]); loss = mse; optimizer = Adam(1e-3); targets come from a copied model; fit on sampled replay batches.",
+        "formula": "Loop:\nfor step: a ← ε-greedy(model.predict(s)); store (s,a,r,s′);\nsample batch; with GradientTape: loss = MSE(r + γ max Q_target(s′), Q(s,a)); apply_gradients",
+        "confusion": "Keras is the high-level API of TensorFlow, not a separate framework, and it does not ship RL algorithms. model.fit() is only usable when targets are fixed; RL targets change, so a custom training loop is standard."
+      },
+      "mcqs": [
+        {
+          "id": "u1m17",
+          "q": "In Keras, which call configures a model with its loss function, optimizer and metrics?",
+          "options": [
+            "model.compile()",
+            "model.fit()",
+            "model.evaluate()",
+            "model.predict()"
+          ],
+          "answer": 0,
+          "explanation": "compile() sets loss, optimizer and metrics; fit() runs training; evaluate() computes loss/metrics on data; predict() outputs the forward pass. In RL, the fit loop is usually replaced by a custom GradientTape loop.",
+          "source": "pyq",
+          "year": "End Term Dec 2025–Jan 2026",
+          "confidence": "verified"
+        }
+      ]
+    }
+  ],
+  "descriptive": [
+    {
+      "id": "u1d1",
+      "q": "Discuss the features and elements of Reinforcement Learning.",
+      "marks": 12.5,
+      "source": "pyq",
+      "year": "End Term Dec 2024",
+      "qno": "Q2",
+      "outline": [
+        "Define RL: an agent learns a policy by interacting with an environment to maximise cumulative reward; contrast with supervised (labelled) and unsupervised learning.",
+        "Features: no supervisor, only a reward signal; feedback is evaluative (how good the action was), not instructive (which action was right); feedback is delayed; the agent's actions affect the subsequent data it sees; learning from the agent's own experience; trade-off between exploration and exploitation.",
+        "Elements: policy π (state → action, can be deterministic or stochastic); reward signal R (immediate goal); value function v (long-term desirability, depends on π); model of the environment (predicts next state/reward, optional).",
+        "Also list: agent, environment, state, action, return with discount factor, horizon (episodic vs continuing).",
+        "Draw the agent–environment loop: state sₜ and reward rₜ go to the agent; the agent returns action aₜ to the environment, which returns rₜ₊₁ and sₜ₊₁.",
+        "Close with a grid-world example showing how reward, value and policy differ: reward is +1 at the goal, value is the discounted expected total, policy is the learned direction."
+      ],
+      "marking_guide": "12.5 marks layout: definition 2 · features 4 · elements 4 · diagram/example 2.5. A labelled diagram earns the last part."
+    },
+    {
+      "id": "u1d2",
+      "q": "Derive and explain the Bellman equations for value functions. Why are Bellman equations important in solving RL problems?",
+      "marks": 12.5,
+      "source": "pyq",
+      "year": "End Term Dec 2025–Jan 2026",
+      "qno": "Q2",
+      "outline": [
+        "Start with return: Gₜ = Rₜ₊₁ + γRₜ₊₂ + … = Rₜ₊₁ + γGₜ₊₁.",
+        "Take expectation under policy π: V^π(s) = Eπ[Gₜ | Sₜ = s].",
+        "Condition on the action taken and the next step, use the Markov property, and exchange sums to get V^π(s) = Σ_a π(a|s) Σ_{s′,r} p(s′,r|s,a)[r + γV^π(s′)].",
+        "Write the action-value version Q^π(s,a) = Σ_{s′,r} p(s′,r|s,a)[r + γ Σ_a′ π(a′|s′)Q^π(s′,a′)] and V^π(s) = Σ_a π(a|s)Q^π(s,a).",
+        "Optimality versions: V*(s) = max_a Q*(s,a), Q*(s,a) = E[r + γ max_a′ Q*(s′,a′)], V*(s) = max_a Σ p(s′,r|s,a)[r + γV*(s′)].",
+        "Importance: converts an infinite-horizon expectation into a one-step recursive backup; it is the basis of dynamic programming, value iteration, TD(0), SARSA, Q-learning and DQN losses; values can be computed iteratively and the optimal policy extracted greedily."
+      ],
+      "marking_guide": "12.5 marks: return identity 2 · derivation of V^π 3 · Q^π/optimality 3 · why it matters 3 · notation/explanation 1.5."
+    },
+    {
+      "id": "u1d3",
+      "q": "Explain the working of a Deep Q-Network (DQN). Discuss the role of experience replay and target networks.",
+      "marks": 5,
+      "source": "pyq",
+      "year": "Mid Term Oct 2026",
+      "qno": "Q3(b)",
+      "outline": [
+        "Why: tabular Q-learning needs a table entry per state–action; for images/huge state spaces approximate Q(s,a; θ) with a neural network.",
+        "Working: observe s; pick a by ε-greedy; store (s,a,r,s′,done) in the replay buffer; sample a mini-batch; form targets y = r + γ max_a′ Q(s′,a′; θ⁻); minimise MSE(Q(s,a;θ), y) by gradient descent; sync θ⁻ ← θ every C steps; repeat.",
+        "Experience replay role: breaks correlation between consecutive samples, reuses rare/informative transitions, improves sample efficiency — valid because DQN is off-policy.",
+        "Target network role: keeps targets stable while θ changes, preventing oscillations/divergence from a moving target.",
+        "Mention variants: DDQN removes overestimation, Dueling splits V(s) + A(s,a), PER prioritises high TD-error transitions."
+      ],
+      "marking_guide": "5 marks: working 2 · replay 1.5 · target network 1.5. Loss formula with the target shown earns full marks."
+    }
+  ]
+}
